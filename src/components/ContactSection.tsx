@@ -5,14 +5,14 @@ import { ScrollZoom } from "@/components/ScrollZoom";
 export function ContactSection() {
   return (
     <>
-      <section id="contact" aria-labelledby="contact-title" className="py-12 pb-20 sm:py-16 sm:pb-24">
-        <ScrollZoom className="mx-auto max-w-[1120px] px-4 sm:px-6">
-          <SquigglyFrame variant="wobble" className="px-9 py-11 sm:px-14 sm:py-12">
+      <section id="contact" aria-labelledby="contact-title" className="py-8 pb-14 sm:py-16 sm:pb-24">
+        <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
+          <SquigglyFrame variant="wobble" className="px-5 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
             <img
               src="/assets/frutiger/water-splash.png"
               alt=""
               aria-hidden="true"
-              className="aero-float-bob pointer-events-none absolute -right-4 -bottom-2 w-60 opacity-45 sm:w-76"
+              className="aero-float-bob pointer-events-none absolute -right-4 -bottom-2 w-44 opacity-25 sm:w-76 sm:opacity-45"
             />
 
             <div className="relative z-10">
@@ -34,14 +34,14 @@ export function ContactSection() {
 
               <ul
                 aria-label="External profiles"
-                className="m-0 flex list-none flex-wrap gap-7 p-0 pt-5"
+                className="m-0 flex list-none flex-wrap gap-5 p-0 pt-5 sm:gap-7"
               >
                 <li>
                   <a
                     href="https://github.com/RazerRATUAL"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
                   >
                     GitHub
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -52,7 +52,7 @@ export function ContactSection() {
                     href="https://www.linkedin.com/in/alex-petringel/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
                   >
                     LinkedIn
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ export function ContactSection() {
                     href="https://www.instagram.com/nolimitalex.16/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
                   >
                     Instagram
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -75,9 +75,12 @@ export function ContactSection() {
         </ScrollZoom>
       </section>
 
-      <footer className="relative z-10 border-t border-white/60 bg-[#62ac16]/85 py-6 text-white">
-        <div className="text-sm-step mx-auto flex max-w-[1120px] items-center justify-center px-5 text-center font-medium sm:px-6">
-          <p className="m-0 tracking-wide">
+      <footer
+        className="relative z-10 border-t border-white/60 bg-[#62ac16]/85 pt-5 text-white sm:pt-6"
+        style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
+      >
+        <div className="mx-auto flex max-w-[1120px] items-center justify-center overflow-hidden px-4 text-center font-medium sm:px-6">
+          <p className="m-0 whitespace-nowrap text-xs tracking-wide sm:text-sm">
             __̴ı̴̴̡̡̡ ̡͌l̡̡̡ ̡͌l̡*̡̡ ̴̡ı̴̴̡ ̡̡͡|̲̲̲͡͡͡ ̲▫̲͡ ̲̲̲͡͡π̲̲͡͡ ̲̲͡▫̲̲͡͡ ̲|̡̡̡ ̡ ̴̡ı̴̡̡ ̡͌l̡̡̡̡.___
           </p>
         </div>

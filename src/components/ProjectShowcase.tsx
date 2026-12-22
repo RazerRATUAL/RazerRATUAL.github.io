@@ -20,9 +20,9 @@ export function ProjectShowcase() {
   };
 
   return (
-    <section id="showcase" aria-labelledby="showcase-title" className="pt-6 pb-14 sm:pt-8 sm:pb-16">
-      <ScrollZoom className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        <div className="mb-5">
+    <section id="showcase" aria-labelledby="showcase-title" className="pt-4 pb-10 sm:pt-8 sm:pb-16">
+      <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
+        <div className="mb-4 sm:mb-5">
           <h2 id="showcase-title" className="text-heading-step mb-2 text-balance text-[var(--text-primary)]">
             Project showcase
           </h2>
@@ -32,7 +32,7 @@ export function ProjectShowcase() {
         </div>
 
         <SquigglyFrame variant="wobble">
-          <div className="h-[420px] w-full sm:h-[460px]">
+          <div className="h-[290px] w-full sm:h-[400px] md:h-[460px]">
             <WarpCarousel
               cards={cards}
               index={activeIndex}
@@ -50,7 +50,7 @@ export function ProjectShowcase() {
 
           <SquigglyDivider />
 
-          <div className="flex flex-col gap-6 px-9 py-8 sm:flex-row sm:items-end sm:justify-between sm:px-12 sm:py-9">
+          <div className="flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-10 sm:py-8 lg:px-12 lg:py-9">
             <div className="min-w-0">
               <h3 className="text-heading-step mb-2 text-[var(--text-primary)]">
                 {activeProject.headline}
@@ -63,12 +63,12 @@ export function ProjectShowcase() {
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="flex flex-wrap shrink-0 items-center gap-3">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous project"
-                className="aero-gel-btn size-10"
+                className="aero-gel-btn size-11"
               >
                 <ChevronLeft className="size-4" aria-hidden="true" />
               </button>
@@ -76,7 +76,7 @@ export function ProjectShowcase() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next project"
-                className="aero-gel-btn size-10"
+                className="aero-gel-btn size-11"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </button>
@@ -84,7 +84,7 @@ export function ProjectShowcase() {
                 href={activeProject.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm-step inline-flex items-center gap-1.5 border-b-2 border-[#1ea8dc] pb-0.5 font-bold text-[#0e72a6] no-underline transition-colors duration-150 hover:border-[#58a614] hover:text-[#3f8509]"
+                className="text-sm-step inline-flex items-center gap-1.5 border-b-2 border-[#1ea8dc] py-1 font-bold text-[#0e72a6] no-underline transition-colors duration-150 hover:border-[#58a614] hover:text-[#3f8509]"
               >
                 View repository
                 <ArrowUpRight className="size-4" aria-hidden="true" />

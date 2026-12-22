@@ -1469,7 +1469,7 @@ export function WarpCarousel({
         position: "relative",
         width: "100%",
         height: "100%",
-        minHeight: 420,
+        minHeight: 260,
         aspectRatio: "5 / 4",
         overflow: "hidden",
         background,
