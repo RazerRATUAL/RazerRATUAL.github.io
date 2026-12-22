@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sky: #f3fcd9;
+  --bg-meadow: #dcf39b;
+  --bg-leaf: #a6d94c;
+  --bg-grass: #74b828;
+
+  --aero-lime-bright: #9ce62a;
+  --aero-lime: #76c41e;
+  --aero-lime-deep: #4e960e;
+  --aero-aqua-bright: #7ce8ff;
+  --aero-aqua: #1ea8dc;
+  --aero-aqua-deep: #0e72a6;
+
+  --text-primary: #132b09;
+  --text-muted: #2d521a;
+
+  /* Strict 3-size body scale below hero */
+  --text-heading: clamp(1.75rem, 3vw, 2.375rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-sky);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--bg-sky);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-heading-step {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.text-body-step {
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.text-sm-step {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.aurora-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 14% -4%, rgba(255, 255, 255, 0.88), transparent 62%),
+    radial-gradient(920px 540px at 86% 10%, rgba(124, 232, 255, 0.34), transparent 62%),
+    radial-gradient(880px 520px at 22% 84%, rgba(156, 230, 42, 0.35), transparent 64%),
+    linear-gradient(180deg, #f4fdd9 0%, #e1f5a3 42%, #b5e05c 78%, #8bc935 100%);
+}
+
+/* Top glossy lime toolbar */
+.encarta-topbar {
+  background: linear-gradient(180deg, #98de3b 0%, #6eb818 52%, #589c0d 100%);
+  border-bottom: 2px solid #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 6px 18px rgba(32, 74, 8, 0.22);
+}
+
+/* Glossy Liquid-Glass Gel Buttons */
+.aero-cta,
+.aero-gel-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition:
+    transform 170ms var(--ease-out),
+    box-shadow 170ms var(--ease-out),
+    filter 170ms var(--ease-out);
+}
+
+.aero-cta {
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(20, 52, 4, 0.45);
+  border: 2px solid #ffffff;
+  outline: 1.5px solid #498d0b;
+  background: linear-gradient(
+    180deg,
+    #9ce62a 0%,
+    #70bf19 48%,
+    #52990c 52%,
+    #66b514 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 20px rgba(64, 130, 12, 0.28);
+}
+
+.aero-gel-btn {
+  border: 1.5px solid #ffffff;
+  outline: 1px solid #1a8cb8;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(8, 52, 74, 0.45);
+  background: linear-gradient(
+    180deg,
+    #86e9ff 0%,
+    #2ab6e8 48%,
+    #1189bd 52%,
+    #24a4d6 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 4px 10px rgba(14, 114, 166, 0.22);
+}
+
+.aero-cta::before,
+.aero-gel-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2px 5px auto 5px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.1) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aero-cta > *,
+.aero-gel-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.aero-cta:hover,
+.aero-cta:focus-visible,
+.aero-gel-btn:hover,
+.aero-gel-btn:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.aero-cta:active,
+.aero-gel-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   AeroBackdrop Motion & Moving Frutiger Cutouts
+   ========================================================================== */
+.aero-skybox {
+  opacity: 0.46;
+}
+
+.aero-ribbon {
+  position: absolute;
+  width: 150vw;
+  height: 170px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 35%,
+    rgba(124, 232, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.4) 65%,
+    transparent 100%
+  );
+  filter: blur(20px);
+}
+
+.aero-ribbon-1 {
+  top: 10%;
+  left: -25vw;
+  transform: rotate(-10deg);
+}
+
+.aero-ribbon-2 {
+  bottom: 16%;
+  right: -25vw;
+  transform: rotate(8deg);
+}
+
+.aero-flare {
+  position: absolute;
+  mix-blend-mode: screen;
+  opacity: var(--flare-opacity, 0.45);
+  animation: aero-flare-pulse 18s ease-in-out infinite;
+}
+
+.aero-cloud {
+  position: absolute;
+  animation: aero-cloud-drift var(--cloud-dur, 40s) ease-in-out infinite alternate;
+}
+
+.aero-bubble-rise {
+  position: absolute;
+  bottom: -280px;
+  animation: aero-rise var(--rise-dur, 22s) linear var(--rise-delay, 0s) infinite;
+}
+
+.aero-bubble-sway {
+  animation: aero-sway var(--sway-dur, 6s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+.aero-plane-glide {
+  position: absolute;
+  animation: aero-plane-glide 42s linear -10s infinite;
+}
+
+.aero-fish-swim {
+  position: absolute;
+  animation: aero-fish-swim 34s ease-in-out -6s infinite alternate;
+}
+
+.aero-float-bob {
+  animation: aero-float-bob 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes aero-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, calc(-100dvh - 360px), 0);
+  }
+}
+
+@keyframes aero-sway {
+  0% {
+    transform: translate3d(-16px, 0, 0) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(16px, 0, 0) rotate(3deg);
+  }
+}
+
+@keyframes aero-cloud-drift {
+  0% {
+    transform: translate3d(-3vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(4vw, 0, 0);
+  }
+}
+
+@keyframes aero-flare-pulse {
+  0%,
+  100% {
+    opacity: calc(var(--flare-opacity, 0.45) * 0.72);
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: var(--flare-opacity, 0.45);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes aero-plane-glide {
+  0% {
+    transform: translate3d(-25vw, 28px, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(120vw, -48px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes aero-fish-swim {
+  0% {
+    transform: translate3d(-6vw, 10px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(18vw, -18px, 0) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(42vw, 8px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes aero-float-bob {
+  0% {
+    transform: translate3d(0, -6px, 0) rotate(-1.5deg);
+  }
+  100% {
+    transform: translate3d(0, 8px, 0) rotate(1.5deg);
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #0e72a6;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aero-cta,
+  .aero-gel-btn,
+  header,
+  a,
+  button {
+    transition: none !important;
+  }
+
+  .aero-flare,
+  .aero-cloud,
+  .aero-bubble-rise,
+  .aero-bubble-sway,
+  .aero-plane-glide,
+  .aero-fish-swim,
+  .aero-float-bob {
+    animation: none !important;
+  }
+
+  .aero-bubble-rise {
+    bottom: auto;
+    top: var(--static-y, 24vh);
+  }
+}

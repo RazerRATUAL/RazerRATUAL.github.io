@@ -1,0 +1,52 @@
+import { ArrowUpRight } from "lucide-react";
+import { SquigglyFrame, SquigglyDivider } from "@/components/SquigglyFrame";
+import { ScrollZoom } from "@/components/ScrollZoom";
+import { ALL_PROJECTS } from "@/data/projects";
+
+export function ProjectIndex() {
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="py-12 sm:py-16">
+      <ScrollZoom className="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <div className="mb-6">
+          <h2 id="projects-title" className="text-heading-step mb-2 text-balance text-[var(--text-primary)]">
+            All repositories
+          </h2>
+          <p className="text-body-step max-w-[58ch] text-pretty text-[var(--text-muted)]">
+            Hardware utilities, real-time prototypes, graphics demos, and university coursework from GitHub.
+          </p>
+        </div>
+
+        <SquigglyFrame variant="organic" className="py-5">
+          <ul className="m-0 list-none p-0">
+            {ALL_PROJECTS.map((project, idx) => (
+              <li key={project.id}>
+                {idx > 0 && <SquigglyDivider />}
+                <div className="grid grid-cols-1 items-baseline gap-2 px-9 py-6 transition-colors duration-150 hover:bg-[#e8f8bd]/60 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 sm:px-12">
+                  <div>
+                    <h3 className="font-display text-body-step mb-1.5 font-bold">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                      >
+                        {project.title}
+                        <ArrowUpRight className="size-4 text-[var(--text-muted)]" aria-hidden="true" />
+                      </a>
+                    </h3>
+                    <p className="text-body-step m-0 max-w-[62ch] text-pretty text-[var(--text-muted)]">
+                      {project.description}
+                    </p>
+                  </div>
+                  <p className="text-sm-step m-0 whitespace-nowrap font-medium text-[var(--text-muted)]">
+                    {project.stack} · {project.year}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </SquigglyFrame>
+      </ScrollZoom>
+    </section>
+  );
+}
