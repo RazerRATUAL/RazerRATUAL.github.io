@@ -11,11 +11,11 @@ export function Hero() {
                 id="about-title"
                 className="font-display m-0 mb-3 text-[clamp(1.4rem,3.6vw,2.25rem)] leading-[1.15] tracking-[0.01em] text-balance text-[var(--text-primary)] sm:mb-4"
               >
-                Ioan-Alexandru Petringel
+                Who am I?
               </h1>
 
               <p className="text-body-step m-0 text-pretty text-[var(--text-muted)]">
-                I am Ioan-Alexandru Petringel, studying Computer Science at the Technical University of Cluj-Napoca. I enjoy funky solutions and I love to build fun software and projects, especially around data and computer vision.
+                I am Ioan-Alexandru Petringel, studying Computer Science at the Technical University of Cluj-Napoca, in my third year of my bachelors degree. I enjoy funky solutions and I love to build fun software and projects, especially around data and computer vision.
               </p>
             </div>
 

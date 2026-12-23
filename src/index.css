@@ -25,12 +25,12 @@
   --text-muted: #2d521a;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.35rem, 2.5vw, 2rem);
-  --text-body: 1rem;
-  --text-sm: 0.875rem;
+  --text-heading: clamp(1.3rem, 2.4vw, 1.95rem);
+  --text-body: 0.9375rem;
+  --text-sm: 0.8125rem;
 
   --font-display: "Neuropol X", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Neuropol X", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -68,7 +68,7 @@ body {
 
 .text-body-step {
   font-size: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.68;
 }
 
 .text-sm-step {
@@ -372,6 +372,107 @@ body {
   }
 }
 
+@keyframes aero-comet-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aero-ripple-ring {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes aero-shimmer-slide {
+  0% {
+    background-position: 120% 50%;
+  }
+  100% {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes aero-water-sheet-wash {
+  0% {
+    transform: translate3d(0, 108dvh, 0);
+  }
+  44% {
+    transform: translate3d(0, -22dvh, 0);
+  }
+  100% {
+    transform: translate3d(0, -162dvh, 0);
+  }
+}
+
+@keyframes aero-wave-slosh {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes aero-wave-slosh-alt {
+  0% {
+    transform: translate3d(4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes aero-caustic-sweep {
+  0% {
+    transform: translate3d(-25%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(125%, 0, 0) skewX(-18deg);
+  }
+}
+
+.aero-comet-spin {
+  animation: aero-comet-spin 1.15s linear infinite;
+}
+
+.aero-ripple-ring {
+  animation: aero-ripple-ring 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.aero-shimmer-text {
+  background: linear-gradient(105deg, #132b09 20%, #2eb82e 42%, #7ce8ff 50%, #2eb82e 58%, #132b09 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aero-shimmer-slide 2s linear infinite;
+}
+
+.aero-water-sheet-wash {
+  animation: aero-water-sheet-wash 2.1s cubic-bezier(0.32, 0.04, 0.24, 1) both;
+}
+
+.aero-wave-slosh {
+  animation: aero-wave-slosh 0.85s ease-in-out infinite alternate;
+}
+
+.aero-wave-slosh-alt {
+  animation: aero-wave-slosh-alt 1.05s ease-in-out infinite alternate;
+}
+
+.aero-caustic-sweep {
+  animation: aero-caustic-sweep 1.6s ease-in-out both;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #0e72a6;
@@ -396,7 +497,14 @@ button:focus-visible {
   .aero-cloud,
   .aero-plane-glide,
   .aero-fish-swim,
-  .aero-float-bob {
+  .aero-float-bob,
+  .aero-comet-spin,
+  .aero-ripple-ring,
+  .aero-shimmer-text,
+  .aero-water-sheet-wash,
+  .aero-wave-slosh,
+  .aero-wave-slosh-alt,
+  .aero-caustic-sweep {
     animation: none !important;
   }
 }

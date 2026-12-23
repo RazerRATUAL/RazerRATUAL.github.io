@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import { Header } from "@/components/Header";
 import { AeroBackdrop } from "@/components/AeroBackdrop";
 import { InteractiveBubbles } from "@/components/InteractiveBubbles";
+import { AeroSplashScreen } from "@/components/AeroSplashScreen";
 import { Hero } from "@/components/Hero";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -48,6 +49,7 @@ export function App() {
 
   return (
     <div id="top" className="relative min-h-dvh">
+      <AeroSplashScreen />
       <div className="aurora-backdrop" aria-hidden="true" />
       <AeroBackdrop />
       <InteractiveBubbles />
