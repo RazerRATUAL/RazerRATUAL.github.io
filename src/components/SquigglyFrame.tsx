@@ -36,7 +36,7 @@ export function SquigglyFrame({
 
       <div
         className={cn(
-          "relative bg-white/62 shadow-[inset_0_2px_0_rgba(255,255,255,0.9)] backdrop-blur-md backdrop-saturate-150",
+          "relative bg-gradient-to-b from-white/74 via-white/58 to-[#edf9cf]/62 shadow-[inset_0_2px_0_rgba(255,255,255,0.92)] backdrop-blur-md backdrop-saturate-150",
           className
         )}
         style={{ clipPath: `url(#${clipId})` }}

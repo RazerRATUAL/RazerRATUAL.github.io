@@ -9,10 +9,10 @@ export function ProjectIndex() {
       <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
         <div className="mb-5 sm:mb-6">
           <h2 id="projects-title" className="text-heading-step mb-2 text-balance text-[var(--text-primary)]">
-            All repositories
+            Github Projects
           </h2>
           <p className="text-body-step max-w-[58ch] text-pretty text-[var(--text-muted)]">
-            Hardware utilities, real-time prototypes, graphics demos, and university coursework from GitHub.
+            All my repositories from GitHub.
           </p>
         </div>
 

@@ -1,11 +1,11 @@
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight, ArrowUp } from "lucide-react";
 import { SquigglyFrame, SquigglyDivider } from "@/components/SquigglyFrame";
 import { ScrollZoom } from "@/components/ScrollZoom";
 
 export function ContactSection() {
   return (
     <>
-      <section id="contact" aria-labelledby="contact-title" className="py-8 pb-14 sm:py-16 sm:pb-24">
+      <section id="contact" aria-labelledby="contact-title" className="py-8 pb-8 sm:py-16 sm:pb-12">
         <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
           <SquigglyFrame variant="wobble" className="px-5 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
             <img
@@ -86,16 +86,15 @@ export function ContactSection() {
         </ScrollZoom>
       </section>
 
-      <footer
-        className="relative z-10 border-t border-white/60 bg-[#62ac16]/85 pt-5 text-white sm:pt-6"
-        style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}
+      <div
+        className="relative z-10 flex justify-center px-4 pt-2"
+        style={{ paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))" }}
       >
-        <div className="mx-auto flex max-w-[1120px] items-center justify-center overflow-hidden px-4 text-center font-medium sm:px-6">
-          <p className="m-0 whitespace-nowrap text-xs tracking-wide sm:text-sm">
-            __̴ı̴̴̡̡̡ ̡͌l̡̡̡ ̡͌l̡*̡̡ ̴̡ı̴̴̡ ̡̡͡|̲̲̲͡͡͡ ̲▫̲͡ ̲̲̲͡͡π̲̲͡͡ ̲̲͡▫̲̲͡͡ ̲|̡̡̡ ̡ ̴̡ı̴̡̡ ̡͌l̡̡̡̡.___
-          </p>
-        </div>
-      </footer>
+        <a href="#top" className="aero-glass-pill" aria-label="Scroll back to top">
+          <ArrowUp className="size-4" aria-hidden="true" />
+          <span>Back to top</span>
+        </a>
+      </div>
     </>
   );
 }
