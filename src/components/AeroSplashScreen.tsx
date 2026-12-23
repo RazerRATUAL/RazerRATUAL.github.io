@@ -1,5 +1,7 @@
 import * as React from "react";
+import { VolumeX } from "lucide-react";
 import { AeroLoader } from "@/components/ui/aero-loader";
+import { useAudio } from "@/context/AudioProvider";
 
 const WAVE_BUBBLES = [
   { src: "/assets/frutiger/bubble-1.png", cls: "top-6 left-[8%] size-20 opacity-85" },
@@ -13,9 +15,12 @@ const WAVE_BUBBLES = [
 ];
 
 export function AeroSplashScreen() {
+  const { startWithMusic, startWithoutMusic } = useAudio();
+  const [ready, setReady] = React.useState(false);
   const [washing, setWashing] = React.useState(false);
   const [backdropCleared, setBackdropCleared] = React.useState(false);
   const [dismissed, setDismissed] = React.useState(false);
+  const enteredRef = React.useRef(false);
 
   React.useEffect(() => {
     if (dismissed) return;
@@ -27,80 +32,106 @@ export function AeroSplashScreen() {
   }, [dismissed]);
 
   React.useEffect(() => {
-    if (dismissed) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      const t1 = window.setTimeout(() => setBackdropCleared(true), 350);
-      const t2 = window.setTimeout(() => setDismissed(true), 700);
-      return () => {
-        window.clearTimeout(t1);
-        window.clearTimeout(t2);
-      };
-    }
-
-    let startTimer = 0;
-    let swapTimer = 0;
-    let doneTimer = 0;
-    let started = false;
-
-    const triggerWash = () => {
-      if (started) return;
-      started = true;
-      startTimer = window.setTimeout(() => {
-        setWashing(true);
-        // Right when the 3-layer liquid wall covers 100% of the screen, swap out the loading backdrop underneath
-        swapTimer = window.setTimeout(() => setBackdropCleared(true), 820);
-        doneTimer = window.setTimeout(() => setDismissed(true), 2200);
-      }, 1500);
+    let settled = false;
+    const markReady = () => {
+      if (settled) return;
+      settled = true;
+      setReady(true);
     };
 
+    const timer = window.setTimeout(markReady, 450);
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(triggerWash);
-    } else {
-      triggerWash();
+      document.fonts.ready.then(() => {
+        window.setTimeout(markReady, 220);
+      });
     }
 
-    const safetyTimer = window.setTimeout(triggerWash, 2200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-    return () => {
-      window.clearTimeout(startTimer);
-      window.clearTimeout(swapTimer);
-      window.clearTimeout(doneTimer);
-      window.clearTimeout(safetyTimer);
+  const handleEnter = React.useCallback(
+    (withMusic: boolean) => {
+      if (enteredRef.current) return;
+      enteredRef.current = true;
+
+      if (withMusic) {
+        startWithMusic();
+      } else {
+        startWithoutMusic();
+      }
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        setBackdropCleared(true);
+        window.setTimeout(() => setDismissed(true), 220);
+        return;
+      }
+
+      setWashing(true);
+      window.setTimeout(() => setBackdropCleared(true), 820);
+      window.setTimeout(() => setDismissed(true), 2150);
+    },
+    [startWithMusic, startWithoutMusic],
+  );
+
+  React.useEffect(() => {
+    if (dismissed || washing) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleEnter(true);
+      }
     };
-  }, [dismissed]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [dismissed, washing, handleEnter]);
 
   if (dismissed) return null;
 
   return (
     <div
-      role="status"
-      aria-label="Loading"
-      className="pointer-events-none fixed inset-0 z-[100] overflow-hidden select-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Welcome screen"
+      className={`fixed inset-0 z-[100] overflow-hidden select-none ${washing ? "pointer-events-none" : "pointer-events-auto cursor-pointer"
+        }`}
+      onClick={() => handleEnter(true)}
     >
       {/* Loading Backdrop (z-10 so the z-30 water wave cleanly engulfs the droplet & loader) */}
       {!backdropCleared && (
         <div
-          className="absolute inset-0 z-10 flex items-center justify-center"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-4"
           style={{
             background:
-              "radial-gradient(960px 580px at 20% 10%, rgba(255,255,255,0.84), transparent 62%), radial-gradient(840px 540px at 85% 18%, rgba(166,255,110,0.46), transparent 64%), linear-gradient(180deg, #f3fcd8 0%, #c9f07e 48%, #7cc428 100%)",
+              "radial-gradient(960px 580px at 20% 10%, rgba(255,255,255,0.88), transparent 62%), radial-gradient(840px 540px at 85% 18%, rgba(166,255,110,0.46), transparent 64%), linear-gradient(180deg, #f3fcd8 0%, #c9f07e 48%, #7cc428 100%)",
           }}
         >
           <div
-            className="transition-[opacity,transform] duration-500 ease-out"
+            className="flex flex-col items-center gap-6 transition-[opacity,transform] duration-500 ease-out"
             style={{
               opacity: washing ? 0 : 1,
               transform: washing ? "scale(0.84) translateY(16px)" : "scale(1) translateY(0)",
             }}
           >
-            <AeroLoader label="LOADING..." />
+            <AeroLoader label={ready ? "TAP ANYWHERE TO ENTER" : "LOADING..."} />
+
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleEnter(false);
+              }}
+              className="aero-glass-pill cursor-pointer"
+            >
+              <VolumeX className="size-4" aria-hidden="true" />
+              <span>Start without music</span>
+            </button>
           </div>
         </div>
       )}
 
-      {/* Expressive 3-Layer Frutiger Aero Water Surge (z-30) */}
+      {/* Expressive 3-Layer Frutiger Aero Water Surge (z-30, zero backdrop blur for 60fps) */}
       {washing && (
         <div
           aria-hidden="true"
@@ -170,9 +201,9 @@ export function AeroSplashScreen() {
             </svg>
           </div>
 
-          {/* Translucent Glassy Liquid Body with Caustics, Fish & Crystal Bubbles */}
+          {/* Glossy Liquid Body with Caustics, Fish & Crystal Bubbles */}
           <div
-            className="relative h-[calc(100%-18rem)] w-full overflow-hidden backdrop-blur-[10px] backdrop-saturate-150 sm:h-[calc(100%-22rem)]"
+            className="relative h-[calc(100%-18rem)] w-full overflow-hidden sm:h-[calc(100%-22rem)]"
             style={{
               background:
                 "linear-gradient(180deg, rgba(124,232,255,0.96) 0%, rgba(32,178,227,0.94) 30%, rgba(20,176,148,0.92) 68%, rgba(110,224,72,0.94) 100%)",

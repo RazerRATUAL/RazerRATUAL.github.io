@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Menu, X } from "lucide-react";
+import { generateOrganicRadii } from "@/lib/organic-shapes";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
@@ -10,6 +11,11 @@ const NAV_LINKS = [
 
 export function Header() {
   const [open, setOpen] = React.useState(false);
+
+  const capsuleRadius = React.useMemo(
+    () => generateOrganicRadii(26, 44).outer,
+    [],
+  );
 
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -22,23 +28,32 @@ export function Header() {
   return (
     <header
       className="aero-glass-header"
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
+      style={{ borderRadius: capsuleRadius }}
     >
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
+      <div className="relative flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-4 top-1 h-[42%] rounded-full"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 100%)",
+          }}
+        />
+
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="font-display truncate text-sm tracking-[0.01em] text-[var(--text-primary)] no-underline sm:text-lg"
+          className="font-display relative z-10 truncate text-sm tracking-[0.01em] text-[var(--text-primary)] no-underline sm:text-lg"
         >
           Ioan-Alexandru Petringel
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex lg:gap-7">
+        <nav aria-label="Primary navigation" className="relative z-10 hidden items-center gap-6 md:flex lg:gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm-step rounded-full px-3 py-1 font-semibold text-[var(--text-primary)] whitespace-nowrap no-underline transition-colors duration-150 hover:bg-white/65 hover:text-[#3f8509]"
+              className="text-sm-step rounded-full px-3 py-1 font-semibold text-[var(--text-primary)] whitespace-nowrap no-underline transition-colors duration-150 hover:bg-[var(--row-hover)] hover:text-[var(--text-accent)]"
             >
               {link.label}
             </a>
@@ -51,7 +66,7 @@ export function Header() {
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-nav-menu"
-          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white/60 text-[var(--text-primary)] outline-1 outline-[#58a614]/65 transition-colors duration-150 hover:bg-white/85 md:hidden"
+          className="relative z-10 inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-[#9ce62a]/45 text-[var(--text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] transition-colors duration-150 hover:bg-[#9ce62a]/70 md:hidden"
         >
           {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
         </button>
@@ -61,7 +76,7 @@ export function Header() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile navigation"
-          className="border-t border-[#58a614]/25 bg-white/80 px-4 py-3 backdrop-blur-md md:hidden"
+          className="absolute top-full right-0 left-0 mt-2 rounded-2xl border border-white/80 bg-[var(--bg-sky)]/88 px-4 py-3 shadow-[0_14px_34px_rgba(88,166,20,0.22)] backdrop-blur-xl md:hidden"
         >
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {NAV_LINKS.map((link) => (
@@ -69,7 +84,7 @@ export function Header() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-body-step block rounded-xl px-3 py-2.5 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:bg-[#e8f8bd]/70 hover:text-[#3f8509]"
+                  className="text-body-step block rounded-xl px-3 py-2.5 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:bg-[var(--row-hover)] hover:text-[var(--text-accent)]"
                 >
                   {link.label}
                 </a>
@@ -78,29 +93,6 @@ export function Header() {
           </ul>
         </nav>
       )}
-
-      {/* Squiggly Frutiger Aero bottom edge */}
-      <svg
-        viewBox="0 0 1000 10"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none block h-2 w-full"
-      >
-        <path
-          d="M 0,5 C 85,1 165,9 250,5 C 335,1 415,9 500,5 C 585,1 665,9 750,5 C 835,1 915,9 1000,5"
-          fill="none"
-          stroke="rgba(255,255,255,0.95)"
-          strokeWidth="4.5"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          d="M 0,5 C 85,1 165,9 250,5 C 335,1 415,9 500,5 C 585,1 665,9 750,5 C 835,1 915,9 1000,5"
-          fill="none"
-          stroke="#58a614"
-          strokeWidth="2"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
     </header>
   );
 }

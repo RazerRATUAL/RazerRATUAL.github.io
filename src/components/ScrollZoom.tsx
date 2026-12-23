@@ -28,10 +28,11 @@ export function ScrollZoom({ children, className }: ScrollZoomProps) {
       const raw = (vh - rect.top) / (vh * 0.68);
       const p = Math.max(0, Math.min(1, raw));
       const eased = 1 - Math.pow(1 - p, 3);
-      const scale = 0.94 + 0.06 * eased;
-      const opacity = 0.85 + 0.15 * eased;
+      const scale = 0.955 + 0.045 * eased;
+      const y = 26 * (1 - eased);
+      const opacity = 0.8 + 0.2 * eased;
 
-      el.style.transform = `scale(${scale.toFixed(4)})`;
+      el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
       el.style.opacity = opacity.toFixed(3);
     };
 

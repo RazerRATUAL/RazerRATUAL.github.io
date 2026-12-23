@@ -16,19 +16,33 @@ export function ProjectIndex() {
           </p>
         </div>
 
-        <SquigglyFrame variant="organic" className="py-3 sm:py-5">
-          <ul className="m-0 list-none p-0">
+        <SquigglyFrame variant="organic" float={false} className="py-3 sm:py-5">
+          {/* Atmospheric translucent Frutiger accents */}
+          <img
+            src="/assets/frutiger/lens-flare.png"
+            alt=""
+            aria-hidden="true"
+            className="aero-spin-slow pointer-events-none absolute -top-20 -right-16 z-0 hidden w-72 opacity-22 mix-blend-screen sm:block"
+          />
+          <img
+            src="/assets/frutiger/water-fountain.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 bottom-0 z-0 hidden w-56 opacity-16 sm:block"
+          />
+
+          <ul className="relative z-10 m-0 list-none p-0">
             {ALL_PROJECTS.map((project, idx) => (
               <li key={project.id}>
                 {idx > 0 && <SquigglyDivider />}
-                <div className="grid grid-cols-1 items-baseline gap-2 px-5 py-5 transition-colors duration-150 hover:bg-[#e8f8bd]/60 sm:px-9 sm:py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12">
+                <div className="grid grid-cols-1 items-baseline gap-2 px-5 py-5 transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-1 hover:bg-[var(--row-hover)] hover:shadow-[inset_0_0_24px_rgba(124,232,255,0.28)] sm:px-9 sm:py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12">
                   <div className="min-w-0">
                     <h3 className="font-display text-body-step mb-1.5 font-bold">
                       <a
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                        className="inline-flex items-center gap-1.5 text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
                       >
                         {project.title}
                         <ArrowUpRight className="size-4 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />

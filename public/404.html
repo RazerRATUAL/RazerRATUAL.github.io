@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>404 · Ioan-Alexandru Petringel</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="preload" href="/assets/frutiger/neuropol-x.ttf" as="font" type="font/ttf" crossorigin />
+  <style>
+    @font-face {
+      font-family: "Neuropol X";
+      src: url("/assets/frutiger/neuropol-x.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Neuropol X", system-ui, -apple-system, sans-serif;
+      color: #132b09;
+      background: linear-gradient(180deg, #f4fdd9 0%, #e1f5a3 42%, #b5e05c 78%, #8bc935 100%);
+      overflow-x: clip;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .hills {
+      position: fixed;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: bottom;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .bubble-bg {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: bob 6.5s ease-in-out infinite alternate;
+    }
+
+    .bubble-1 {
+      top: 10%;
+      left: 8%;
+      width: 110px;
+    }
+
+    .bubble-2 {
+      bottom: 16%;
+      right: 10%;
+      width: 130px;
+      animation-delay: -2.4s;
+    }
+
+    .aero-window {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 580px;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(166, 245, 110, 0.36) 48%,
+        rgba(118, 196, 30, 0.45) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      box-shadow:
+        0 12px 32px rgba(88, 166, 20, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .aero-window__body {
+      border-radius: 10px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.54) 55%,
+        rgba(237, 249, 207, 0.6) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .globe {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+      animation: bob 6s ease-in-out infinite alternate;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2.25rem, 6vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #132b09;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      font-weight: 400;
+      color: #3f8509;
+    }
+
+    p {
+      margin: 0 0 1.75rem;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: #2d521a;
+    }
+
+    .aero-cta {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.875rem 1.75rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      text-shadow: 0 1px 2px rgba(20, 52, 4, 0.45);
+      border: 2px solid #ffffff;
+      outline: 1.5px solid #498d0b;
+      background: linear-gradient(180deg, #9ce62a 0%, #70bf19 48%, #52990c 52%, #66b514 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 8px 20px rgba(64, 130, 12, 0.28);
+      transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), filter 170ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aero-cta::before {
+      content: "";
+      position: absolute;
+      inset: 2px 5px auto 5px;
+      height: 46%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.1) 100%);
+      pointer-events: none;
+    }
+
+    .aero-cta:hover,
+    .aero-cta:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    @keyframes bob {
+      0% { transform: translateY(-6px); }
+      100% { transform: translateY(8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble-bg,
+      .globe {
+        animation: none;
+      }
+      .aero-cta {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="scene">
+    <img src="/assets/frutiger/bubble-1.png" alt="" aria-hidden="true" class="bubble-bg bubble-1" />
+    <img src="/assets/frutiger/bubble-2.png" alt="" aria-hidden="true" class="bubble-bg bubble-2" />
+    <img src="/assets/frutiger/green-hills.png" alt="" aria-hidden="true" class="hills" />
+
+    <div class="aero-window">
+      <div class="aero-window__body">
+        <img src="/assets/frutiger/crystal-globe.png" alt="" aria-hidden="true" class="globe" />
+        <h1>404</h1>
+        <h2>Lost in the clouds</h2>
+        <p>The page you are looking for floated away.</p>
+        <a href="/" class="aero-cta">Back to home</a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

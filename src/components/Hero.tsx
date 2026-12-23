@@ -1,10 +1,25 @@
+import * as React from "react";
 import { SquigglyFrame } from "@/components/SquigglyFrame";
+import { generateOrganicRadii } from "@/lib/organic-shapes";
 
 export function Hero() {
+  const portraitRadius = React.useMemo(
+    () => generateOrganicRadii(26, 48).outer,
+    [],
+  );
+
   return (
-    <section id="about" aria-labelledby="about-title" className="relative px-3 pt-20 pb-4 sm:px-6 sm:pt-24 sm:pb-6">
+    <section id="about" aria-labelledby="about-title" className="relative px-3 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-6">
       <div className="mx-auto max-w-[1120px]">
         <SquigglyFrame variant="wave" className="px-5 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-11">
+          {/* Subtle atmospheric bubble stream inside Hero */}
+          <img
+            src="/assets/frutiger/bubble-stream.png"
+            alt=""
+            aria-hidden="true"
+            className="aero-float-bob pointer-events-none absolute -top-4 right-1/3 z-0 hidden w-28 opacity-28 mix-blend-screen sm:block"
+          />
+
           <div className="relative flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-center">
             <div className="relative z-10 max-w-[62ch]">
               <h1
@@ -24,20 +39,36 @@ export function Hero() {
                 src="/assets/frutiger/crystal-globe.png"
                 alt=""
                 aria-hidden="true"
-                className="aero-float-bob hidden size-20 object-contain sm:block"
+                className="aero-sway-float hidden size-20 object-contain sm:block"
               />
-              <div className="relative">
+              <div className="aero-float-bob relative" style={{ animationDelay: "-1.2s" }}>
+                <div
+                  aria-hidden="true"
+                  className="aero-react-glow pointer-events-none absolute -inset-7 rounded-full opacity-90"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(168,248,255,0.48) 42%, rgba(156,230,42,0.28) 64%, transparent 76%)",
+                  }}
+                />
                 <img
                   src="/assets/frutiger/about-dog.jpg"
                   alt="Frutiger Aero dog in a crystal bubble"
-                  className="size-32 rounded-[32px_12px_34px_14px] border-[3px] border-white object-cover shadow-[0_10px_24px_rgba(64,130,12,0.28)] outline-2 outline-[#58a614] transition-transform duration-200 ease-out hover:scale-[1.04] sm:size-44 sm:rounded-[36px_14px_38px_16px]"
+                  className="relative size-32 border-[3px] border-white object-cover shadow-[0_14px_32px_rgba(64,130,12,0.3)] outline-2 outline-[#58a614] transition-transform duration-200 ease-out hover:scale-[1.04] sm:size-44"
+                  style={{ borderRadius: portraitRadius }}
                 />
                 <img
                   src="/assets/frutiger/green-butterflies.png"
                   alt=""
                   aria-hidden="true"
-                  className="aero-float-bob pointer-events-none absolute -top-3 -right-3 w-20 object-contain opacity-95 sm:-top-4 sm:-right-6 sm:w-24"
+                  className="aero-sway-float pointer-events-none absolute -top-3 -right-3 w-20 object-contain opacity-95 sm:-top-4 sm:-right-6 sm:w-24"
                   style={{ animationDelay: "-2.2s" }}
+                />
+                <img
+                  src="/assets/frutiger/glass-sphere.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="aero-float-bob pointer-events-none absolute -bottom-3 -left-4 hidden size-12 object-contain opacity-90 sm:block"
+                  style={{ animationDelay: "-3.6s" }}
                 />
               </div>
             </div>

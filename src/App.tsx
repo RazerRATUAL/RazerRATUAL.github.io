@@ -1,9 +1,12 @@
 import * as React from "react";
 import Lenis from "lenis";
+import { AudioProvider } from "@/context/AudioProvider";
 import { Header } from "@/components/Header";
 import { AeroBackdrop } from "@/components/AeroBackdrop";
 import { InteractiveBubbles } from "@/components/InteractiveBubbles";
 import { AeroSplashScreen } from "@/components/AeroSplashScreen";
+import { AeroSkybar } from "@/components/AeroSkybar";
+import { AeroMusicPlayer } from "@/components/AeroMusicPlayer";
 import { Hero } from "@/components/Hero";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -48,19 +51,23 @@ export function App() {
   }, []);
 
   return (
-    <div id="top" className="relative min-h-dvh">
-      <AeroSplashScreen />
-      <div className="aurora-backdrop" aria-hidden="true" />
-      <AeroBackdrop />
-      <InteractiveBubbles />
-      <Header />
-      <main className="relative z-10">
-        <Hero />
-        <ProjectShowcase />
-        <ProjectIndex />
-        <ContactSection />
-      </main>
-    </div>
+    <AudioProvider>
+      <div id="top" className="relative min-h-dvh">
+        <AeroSplashScreen />
+        <div className="aurora-backdrop" aria-hidden="true" />
+        <AeroBackdrop />
+        <InteractiveBubbles />
+        <Header />
+        <main className="relative z-10">
+          <AeroSkybar />
+          <Hero />
+          <ProjectShowcase />
+          <ProjectIndex />
+          <ContactSection />
+        </main>
+        <AeroMusicPlayer />
+      </div>
+    </AudioProvider>
   );
 }
 
