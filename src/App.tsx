@@ -2,6 +2,7 @@ import * as React from "react";
 import Lenis from "lenis";
 import { Header } from "@/components/Header";
 import { AeroBackdrop } from "@/components/AeroBackdrop";
+import { InteractiveBubbles } from "@/components/InteractiveBubbles";
 import { Hero } from "@/components/Hero";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProjectIndex } from "@/components/ProjectIndex";
@@ -49,6 +50,7 @@ export function App() {
     <div id="top" className="relative min-h-dvh">
       <div className="aurora-backdrop" aria-hidden="true" />
       <AeroBackdrop />
+      <InteractiveBubbles />
       <Header />
       <main className="relative z-10">
         <Hero />
