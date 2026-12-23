@@ -12,13 +12,28 @@ interface CachedRepoEntry {
   data: LatestRepoInfo;
 }
 
-const CACHE_KEY = "aero_gh_latest_v1";
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_KEY = "aero_gh_latest_v2";
+const CACHE_TTL_MS = 60 * 1000;
+
+const SITE_PUSH: LatestRepoInfo = {
+  name: "RazerRATUAL.github.io",
+  pushedAt: __SITE_PUSHED_AT__,
+  url: "https://github.com/RazerRATUAL",
+};
+
+function pickNewer(a: LatestRepoInfo, b: LatestRepoInfo): LatestRepoInfo {
+  const ta = Date.parse(a.pushedAt);
+  const tb = Date.parse(b.pushedAt);
+  if (!Number.isFinite(tb)) return a;
+  if (!Number.isFinite(ta)) return b;
+  return tb > ta ? b : a;
+}
 
 function formatRelativeTime(iso: string): string {
   const ts = Date.parse(iso);
   if (!Number.isFinite(ts)) return "recently";
-  const diffMin = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+  const diffMin = Math.floor((Date.now() - ts) / 60000);
+  if (diffMin < 1) return "just now";
   if (diffMin < 60) return `${diffMin}m ago`;
   const diffHr = Math.floor(diffMin / 60);
   if (diffHr < 24) return `${diffHr}h ago`;
@@ -27,52 +42,71 @@ function formatRelativeTime(iso: string): string {
 }
 
 export function AeroSkybar() {
-  const [latest, setLatest] = React.useState<LatestRepoInfo | null>(() => {
+  const [, setTick] = React.useState(0);
+  const [latest, setLatest] = React.useState<LatestRepoInfo>(() => {
     try {
       const raw = sessionStorage.getItem(CACHE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw) as CachedRepoEntry;
-      if (Date.now() - parsed.savedAt < CACHE_TTL_MS) {
-        return parsed.data;
+      if (raw) {
+        const parsed = JSON.parse(raw) as CachedRepoEntry;
+        if (Date.now() - parsed.savedAt < CACHE_TTL_MS) {
+          return pickNewer(SITE_PUSH, parsed.data);
+        }
       }
     } catch {
       // Ignore storage errors
     }
-    return null;
+    return SITE_PUSH;
   });
 
   React.useEffect(() => {
-    if (latest) return;
+    const id = window.setInterval(() => setTick((t) => t + 1), 60000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  React.useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as CachedRepoEntry;
+        if (Date.now() - parsed.savedAt < CACHE_TTL_MS) {
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     const ctrl = new AbortController();
 
     fetch("https://api.github.com/users/RazerRATUAL/repos?sort=pushed&per_page=4", {
       signal: ctrl.signal,
+      cache: "no-store",
     })
       .then((res) => (res.ok ? res.json() : null))
       .then((repos: Array<{ name: string; pushed_at: string; html_url: string; fork?: boolean }> | null) => {
         if (!Array.isArray(repos) || repos.length === 0) return;
         const pick = repos.find((r) => !r.fork) ?? repos[0];
-        const info: LatestRepoInfo = {
+        const publicInfo: LatestRepoInfo = {
           name: pick.name,
           pushedAt: pick.pushed_at,
           url: pick.html_url,
         };
-        setLatest(info);
+        setLatest(pickNewer(SITE_PUSH, publicInfo));
         try {
           sessionStorage.setItem(
             CACHE_KEY,
-            JSON.stringify({ savedAt: Date.now(), data: info } satisfies CachedRepoEntry),
+            JSON.stringify({ savedAt: Date.now(), data: publicInfo } satisfies CachedRepoEntry),
           );
         } catch {
           // Ignore storage quota errors
         }
       })
       .catch(() => {
-        // Fallback rendered below when offline or rate-limited
+        // Keep SITE_PUSH when offline or rate-limited
       });
 
     return () => ctrl.abort();
-  }, [latest]);
+  }, []);
 
   return (
     <div className="mx-auto max-w-[1120px] px-3 pt-20 sm:px-6 sm:pt-24">
@@ -84,30 +118,18 @@ export function AeroSkybar() {
         }}
       >
         <span className="aero-status-dot shrink-0" aria-hidden="true" />
-        {latest ? (
-          <a
-            href={latest.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-w-0 items-center gap-1 font-medium text-[var(--link-accent)] no-underline transition-colors duration-150 hover:text-[var(--text-accent)]"
-          >
-            <span className="truncate">
-              Latest push: <strong className="font-semibold">{latest.name}</strong> ·{" "}
-              {formatRelativeTime(latest.pushedAt)}
-            </span>
-            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-          </a>
-        ) : (
-          <a
-            href="https://github.com/RazerRATUAL"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-w-0 items-center gap-1 font-medium text-[var(--link-accent)] no-underline transition-colors duration-150 hover:text-[var(--text-accent)]"
-          >
-            <span className="truncate">Latest push on GitHub</span>
-            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-          </a>
-        )}
+        <a
+          href={latest.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-w-0 items-center gap-1 font-medium text-[var(--link-accent)] no-underline transition-colors duration-150 hover:text-[var(--text-accent)]"
+        >
+          <span className="truncate">
+            Latest push: <strong className="font-semibold">{latest.name}</strong> ·{" "}
+            {formatRelativeTime(latest.pushedAt)}
+          </span>
+          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+        </a>
       </div>
     </div>
   );
