@@ -42,7 +42,7 @@ export function ProjectShowcase() {
               interval={4.8}
               step={1}
               background="#e3f4b2"
-              font='"Plus Jakarta Sans", system-ui, -apple-system, sans-serif'
+              font='"Neuropol X", "Plus Jakarta Sans", system-ui, sans-serif'
               ariaLabel="Featured projects warp carousel"
               style={{ width: "100%", height: "100%" }}
             />

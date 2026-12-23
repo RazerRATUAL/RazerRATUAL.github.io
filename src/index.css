@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Neuropol X";
+  src: url("/assets/frutiger/neuropol-x.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-sky: #f3fcd9;
   --bg-meadow: #dcf39b;
@@ -17,11 +25,11 @@
   --text-muted: #2d521a;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 3vw, 2.375rem);
+  --text-heading: clamp(1.35rem, 2.5vw, 2rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Neuropol X", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -53,9 +61,9 @@ body {
 .text-heading-step {
   font-family: var(--font-display);
   font-size: var(--text-heading);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .text-body-step {

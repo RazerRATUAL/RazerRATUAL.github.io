@@ -9,7 +9,7 @@ export function Hero() {
             <div className="relative z-10 max-w-[62ch]">
               <h1
                 id="about-title"
-                className="font-display m-0 mb-3 text-[clamp(1.65rem,4.5vw,2.65rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-[var(--text-primary)] sm:mb-4"
+                className="font-display m-0 mb-3 text-[clamp(1.4rem,3.6vw,2.25rem)] leading-[1.15] tracking-[0.01em] text-balance text-[var(--text-primary)] sm:mb-4"
               >
                 Ioan-Alexandru Petringel
               </h1>

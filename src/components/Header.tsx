@@ -28,7 +28,7 @@ export function Header() {
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="font-display truncate text-base font-bold tracking-[-0.02em] text-[var(--text-primary)] no-underline sm:text-xl"
+          className="font-display truncate text-sm tracking-[0.01em] text-[var(--text-primary)] no-underline sm:text-lg"
         >
           Ioan-Alexandru Petringel
         </a>
