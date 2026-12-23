@@ -60,6 +60,17 @@ export function ContactSection() {
                 </li>
                 <li>
                   <a
+                    href="https://docs.google.com/document/d/1JJ0NeaN5uf2FK2F25Nl7sxPCT5d3tJ-S/edit?usp=drivesdk&ouid=115099278657017384178&rtpof=true&sd=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[#0e72a6]"
+                  >
+                    CV
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="https://www.instagram.com/nolimitalex.16/"
                     target="_blank"
                     rel="noopener noreferrer"
