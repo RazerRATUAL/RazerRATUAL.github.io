@@ -245,9 +245,8 @@ export function AeroCoverflow({
               key={project.id}
               data-coverflow-idx={idx}
               aria-hidden={!isCenter && !isSide}
-              className={`absolute h-[225px] w-[78%] max-w-[540px] cursor-pointer sm:h-[305px] md:h-[345px] ${
-                isDragging ? "" : "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              }`}
+              className={`absolute h-[225px] w-[78%] max-w-[540px] cursor-pointer sm:h-[305px] md:h-[345px] ${isDragging ? "" : "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                }`}
               style={{
                 transform,
                 zIndex,
@@ -363,11 +362,7 @@ export function AeroCoverflow({
                     >
                       {project.title}
                     </span>
-                    {isCenter && (
-                      <span className="rounded-full border border-white/70 bg-white/25 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                        See more details
-                      </span>
-                    )}
+
                   </div>
                 </div>
               </div>
@@ -391,11 +386,10 @@ export function AeroCoverflow({
               aria-selected={idx === activeIndex}
               onClick={() => onIndexChange(idx)}
               aria-label={`Go to ${item.title}`}
-              className={`h-2.5 cursor-pointer rounded-full transition-[width,background-color] duration-300 ease-in-out ${
-                idx === activeIndex
-                  ? "w-7 bg-[#4e960e] shadow-[0_0_12px_rgba(118,196,30,0.68)]"
-                  : "w-2.5 bg-[#4e960e]/25 hover:bg-[#4e960e]/50"
-              }`}
+              className={`h-2.5 cursor-pointer rounded-full transition-[width,background-color] duration-300 ease-in-out ${idx === activeIndex
+                ? "w-7 bg-[#4e960e] shadow-[0_0_12px_rgba(118,196,30,0.68)]"
+                : "w-2.5 bg-[#4e960e]/25 hover:bg-[#4e960e]/50"
+                }`}
             />
           ))}
         </div>
