@@ -11,8 +11,12 @@ import { Hero } from "@/components/Hero";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { ContactSection } from "@/components/ContactSection";
+import { ProjectModal } from "@/components/ProjectModal";
+import { ALL_PROJECTS, type ProjectItem } from "@/data/projects";
 
 export function App() {
+  const [selectedProject, setSelectedProject] = React.useState<ProjectItem | null>(null);
+
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -61,11 +65,20 @@ export function App() {
         <main className="relative z-10">
           <AeroSkybar />
           <Hero />
-          <ProjectShowcase />
-          <ProjectIndex />
+          <ProjectShowcase
+            onSelectProject={setSelectedProject}
+            modalOpen={selectedProject !== null}
+          />
+          <ProjectIndex onSelectProject={setSelectedProject} />
           <ContactSection />
         </main>
         <AeroMusicPlayer />
+        <ProjectModal
+          project={selectedProject}
+          projects={ALL_PROJECTS}
+          onClose={() => setSelectedProject(null)}
+          onSelectProject={setSelectedProject}
+        />
       </div>
     </AudioProvider>
   );

@@ -12,17 +12,18 @@ export function AeroBackdrop() {
     let targetY = 0;
     let curX = 0;
     let curY = 0;
-    let rafId = 0;
+    let pointerRaf = 0;
+    let scrollRaf = 0;
 
-    const tick = () => {
-      rafId = 0;
+    const tickPointer = () => {
+      pointerRaf = 0;
       curX += (targetX - curX) * 0.06;
       curY += (targetY - curY) * 0.06;
       el.style.setProperty("--px", `${curX.toFixed(2)}px`);
       el.style.setProperty("--py", `${curY.toFixed(2)}px`);
 
       if (Math.abs(targetX - curX) > 0.03 || Math.abs(targetY - curY) > 0.03) {
-        rafId = window.requestAnimationFrame(tick);
+        pointerRaf = window.requestAnimationFrame(tickPointer);
       }
     };
 
@@ -32,13 +33,28 @@ export function AeroBackdrop() {
       const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
       targetX = nx * 2;
       targetY = ny * 2;
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
+      if (!pointerRaf) pointerRaf = window.requestAnimationFrame(tickPointer);
     };
 
+    const updateScroll = () => {
+      scrollRaf = 0;
+      const clampedY = Math.min(2400, Math.max(0, window.scrollY || 0));
+      el.style.setProperty("--sy", `${clampedY.toFixed(1)}px`);
+    };
+
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      if (pointerRaf) window.cancelAnimationFrame(pointerRaf);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -49,11 +65,12 @@ export function AeroBackdrop() {
       style={{ contain: "layout paint" }}
       aria-hidden="true"
     >
-      {/* Far Sky Plane: Sunlit Skybox */}
+      {/* Far Plane: Sunlit Skybox + Breathing Halo Orbs */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          transform: "translate3d(calc(var(--px, 0px) * -6), calc(var(--py, 0px) * -4), 0)",
+          transform:
+            "translate3d(calc(var(--px, 0px) * -6), calc(var(--py, 0px) * -4 + var(--sy, 0px) * -0.04), 0)",
         }}
       >
         <img
@@ -67,40 +84,39 @@ export function AeroBackdrop() {
             WebkitMaskImage: "linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%)",
           }}
         />
+
+        <div className="aero-audio-orb pointer-events-none absolute -top-24 left-[10%] h-[340px] w-[340px] sm:h-[480px] sm:w-[480px]">
+          <div
+            className="aero-orb-breathe h-full w-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(168,248,255,0.32) 42%, transparent 72%)",
+            }}
+          />
+        </div>
+        <div className="aero-audio-orb pointer-events-none absolute top-[30%] right-[4%] hidden h-[400px] w-[400px] sm:block">
+          <div
+            className="aero-orb-breathe h-full w-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(196,255,222,0.56) 0%, rgba(124,232,255,0.26) 46%, transparent 72%)",
+              animationDelay: "-5s",
+            }}
+          />
+        </div>
+        <div className="aero-audio-orb pointer-events-none absolute bottom-[8%] left-[16%] h-[300px] w-[300px] sm:h-[440px] sm:w-[440px]">
+          <div
+            className="aero-orb-breathe h-full w-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(236,255,176,0.54) 0%, rgba(156,230,42,0.22) 48%, transparent 74%)",
+              animationDelay: "-8.5s",
+            }}
+          />
+        </div>
       </div>
 
-      {/* 3 Audio-Reactive Breathing Iridescent Halo Orbs (zero-blur radial gradients) */}
-      <div className="aero-audio-orb pointer-events-none absolute -top-24 left-[10%] h-[340px] w-[340px] sm:h-[480px] sm:w-[480px]">
-        <div
-          className="aero-orb-breathe h-full w-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(168,248,255,0.32) 42%, transparent 72%)",
-          }}
-        />
-      </div>
-      <div className="aero-audio-orb pointer-events-none absolute top-[30%] right-[4%] hidden h-[400px] w-[400px] sm:block">
-        <div
-          className="aero-orb-breathe h-full w-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(196,255,222,0.56) 0%, rgba(124,232,255,0.26) 46%, transparent 72%)",
-            animationDelay: "-5s",
-          }}
-        />
-      </div>
-      <div className="aero-audio-orb pointer-events-none absolute bottom-[8%] left-[16%] h-[300px] w-[300px] sm:h-[440px] sm:w-[440px]">
-        <div
-          className="aero-orb-breathe h-full w-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(236,255,176,0.54) 0%, rgba(156,230,42,0.22) 48%, transparent 74%)",
-            animationDelay: "-8.5s",
-          }}
-        />
-      </div>
-
-      {/* Angled Ethereal Sunlit God-Rays (zero-blur soft gradients, energy-reactive) */}
+      {/* Angled Ethereal Sunlit God-Rays */}
       <div
         className="aero-godray -top-28 left-[14%] h-[88vh] w-44 sm:w-64"
         style={{
@@ -127,11 +143,12 @@ export function AeroBackdrop() {
       <div className="aero-ribbon aero-ribbon-1 pointer-events-none" />
       <div className="aero-ribbon aero-ribbon-2 pointer-events-none hidden sm:block" />
 
-      {/* Mid Plane: Clouds, Flares, Crystal Globes & Bubble Stream */}
+      {/* Mid Plane: Clouds, Flares, Aero Globe & Bubble Stream */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          transform: "translate3d(calc(var(--px, 0px) * -10), calc(var(--py, 0px) * -6), 0)",
+          transform:
+            "translate3d(calc(var(--px, 0px) * -10), calc(var(--py, 0px) * -6 + var(--sy, 0px) * -0.11), 0)",
         }}
       >
         <img
@@ -171,7 +188,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-sway-float pointer-events-none absolute top-[18%] right-[6%] hidden w-36 opacity-38 sm:block"
+          className="aero-bob-slow pointer-events-none absolute top-[18%] right-[6%] hidden w-36 opacity-38 sm:block"
           style={{ animationDelay: "-2.4s" }}
         />
         <img
@@ -179,16 +196,17 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-float-bob pointer-events-none absolute top-[14%] left-[2%] hidden w-36 opacity-42 sm:block"
+          className="aero-bob-medium pointer-events-none absolute top-[14%] left-[2%] hidden w-36 opacity-42 sm:block"
           style={{ animationDelay: "-1.2s" }}
         />
       </div>
 
-      {/* Near Plane: Moving Frutiger Aero Photos & Cutouts */}
+      {/* Near Plane: Floaty Up-and-Down Charms & Dancers (curated on mobile + full on desktop) */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          transform: "translate3d(calc(var(--px, 0px) * 15), calc(var(--py, 0px) * 11), 0)",
+          transform:
+            "translate3d(calc(var(--px, 0px) * 14), calc(var(--py, 0px) * 10 + var(--sy, 0px) * -0.2), 0)",
         }}
       >
         <img
@@ -203,7 +221,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-sway-float pointer-events-none absolute top-24 left-4 hidden w-28 opacity-58 sm:block sm:w-36"
+          className="aero-bob-slow pointer-events-none absolute top-24 left-4 hidden w-28 opacity-58 sm:block sm:w-36"
           style={{ animationDelay: "-1.5s" }}
         />
         <img
@@ -211,7 +229,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-fish-swim pointer-events-none bottom-36 left-4 w-36 opacity-40 sm:left-8 sm:w-56 sm:opacity-44"
+          className="aero-fish-swim pointer-events-none bottom-36 left-2 w-28 opacity-36 sm:left-8 sm:w-52 sm:opacity-44"
         />
         <img
           src="/assets/frutiger/sea-friend.png"
@@ -226,14 +244,14 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-sway-float pointer-events-none absolute top-[40%] right-2 w-36 opacity-46 sm:right-4 sm:w-64 sm:opacity-54"
+          className="aero-bob-medium pointer-events-none absolute top-[36%] right-1 w-24 opacity-44 sm:top-[40%] sm:right-4 sm:w-60 sm:opacity-54"
         />
         <img
           src="/assets/frutiger/crystal-globe.png"
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-sway-float pointer-events-none absolute top-[28%] left-6 hidden w-32 opacity-42 sm:block"
+          className="aero-bob-medium pointer-events-none absolute top-[24%] left-1 w-16 opacity-40 sm:top-[28%] sm:left-6 sm:w-32 sm:opacity-42"
           style={{ animationDelay: "-4.1s" }}
         />
         <img
@@ -241,7 +259,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-sway-float pointer-events-none absolute top-[70%] left-[4%] hidden w-28 opacity-46 sm:block"
+          className="aero-bob-slow pointer-events-none absolute top-[68%] right-2 w-14 opacity-46 sm:right-auto sm:left-[4%] sm:w-28"
           style={{ animationDelay: "-2.1s" }}
         />
 
@@ -251,14 +269,14 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-float-bob pointer-events-none absolute bottom-24 left-2 w-24 opacity-55 sm:left-6 sm:w-36 sm:opacity-70"
+          className="aero-bob-slow pointer-events-none absolute bottom-20 left-1 w-20 opacity-50 sm:bottom-24 sm:left-6 sm:w-36 sm:opacity-68"
         />
         <img
           src="/assets/frutiger/dancer-break.png"
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-float-bob pointer-events-none absolute top-[22%] right-3 hidden w-28 opacity-48 sm:right-8 sm:block sm:w-36"
+          className="aero-bob-medium pointer-events-none absolute top-[22%] right-3 hidden w-28 opacity-48 sm:right-8 sm:block sm:w-36"
           style={{ animationDelay: "-1.8s" }}
         />
         <img
@@ -266,7 +284,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-float-bob pointer-events-none absolute top-[48%] left-2 hidden w-24 opacity-65 sm:left-5 sm:block sm:w-32"
+          className="aero-bob-slow pointer-events-none absolute top-[48%] left-2 hidden w-24 opacity-65 sm:left-5 sm:block sm:w-32"
           style={{ animationDelay: "-3.2s" }}
         />
         <img
@@ -274,7 +292,7 @@ export function AeroBackdrop() {
           alt=""
           draggable={false}
           decoding="async"
-          className="aero-float-bob pointer-events-none absolute right-4 bottom-44 hidden w-24 opacity-62 sm:right-10 sm:block sm:w-32"
+          className="aero-bob-medium pointer-events-none absolute right-4 bottom-44 hidden w-24 opacity-62 sm:right-10 sm:block sm:w-32"
           style={{ animationDelay: "-4.5s" }}
         />
       </div>

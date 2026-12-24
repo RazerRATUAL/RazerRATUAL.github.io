@@ -1,9 +1,12 @@
-import { ArrowUpRight } from "lucide-react";
 import { SquigglyFrame, SquigglyDivider } from "@/components/SquigglyFrame";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { ALL_PROJECTS } from "@/data/projects";
+import { ALL_PROJECTS, type ProjectItem } from "@/data/projects";
 
-export function ProjectIndex() {
+interface ProjectIndexProps {
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-8 sm:py-16">
       <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
@@ -12,7 +15,7 @@ export function ProjectIndex() {
             Github Projects
           </h2>
           <p className="text-body-step max-w-[58ch] text-pretty text-[var(--text-muted)]">
-            All my repositories from GitHub.
+            All my repositories from GitHub. Click any project to see more details.
           </p>
         </div>
 
@@ -35,26 +38,33 @@ export function ProjectIndex() {
             {ALL_PROJECTS.map((project, idx) => (
               <li key={project.id}>
                 {idx > 0 && <SquigglyDivider />}
-                <div className="grid grid-cols-1 items-baseline gap-2 px-5 py-5 transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-1 hover:bg-[var(--row-hover)] hover:shadow-[inset_0_0_24px_rgba(124,232,255,0.28)] sm:px-9 sm:py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12">
+                <div
+                  onClick={() => onSelectProject(project)}
+                  className="grid cursor-pointer grid-cols-1 items-baseline gap-2 px-5 py-5 transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-1 hover:bg-[var(--row-hover)] hover:shadow-[inset_0_0_24px_rgba(124,232,255,0.28)] sm:px-9 sm:py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12"
+                >
                   <div className="min-w-0">
-                    <h3 className="font-display text-body-step mb-1.5 font-bold">
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
-                      >
-                        {project.title}
-                        <ArrowUpRight className="size-4 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
-                      </a>
+                    <h3 className="font-display text-body-step mb-1.5 font-bold text-[var(--text-primary)]">
+                      {project.title}
                     </h3>
                     <p className="text-body-step m-0 max-w-[62ch] text-pretty text-[var(--text-muted)]">
-                      {project.description}
+                      {project.summary}
                     </p>
                   </div>
-                  <p className="text-sm-step m-0 font-medium text-[var(--text-muted)] md:whitespace-nowrap">
-                    {project.stack} · {project.year}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-3 md:justify-end">
+                    <p className="text-sm-step m-0 font-medium text-[var(--text-muted)] md:whitespace-nowrap">
+                      {project.stack} · {project.year}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectProject(project);
+                      }}
+                      className="aero-gel-btn px-3 py-1 text-xs font-bold"
+                    >
+                      See more details
+                    </button>
+                  </div>
                 </div>
               </li>
             ))}

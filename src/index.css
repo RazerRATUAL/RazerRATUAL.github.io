@@ -439,6 +439,60 @@ body {
   animation: aero-twinkle 3.6s ease-in-out infinite alternate;
 }
 
+.aero-bob-slow {
+  animation: aero-bob-slow 9s ease-in-out infinite alternate;
+}
+
+.aero-bob-medium {
+  animation: aero-bob-medium 6.5s ease-in-out infinite alternate;
+}
+
+.aero-bob-soft {
+  animation: aero-bob-soft 11s ease-in-out infinite alternate;
+}
+
+.aero-modal-in {
+  animation: aero-modal-in 220ms var(--ease-out) both;
+}
+
+@keyframes aero-bob-slow {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes aero-bob-medium {
+  0% {
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes aero-bob-soft {
+  0% {
+    transform: translate3d(0, -4px, 0);
+  }
+  100% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes aero-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .aero-prism-ribbon {
   position: absolute;
   width: 140vw;
@@ -719,6 +773,10 @@ button:focus-visible {
   .aero-sway-float,
   .aero-spin-slow,
   .aero-twinkle,
+  .aero-bob-slow,
+  .aero-bob-medium,
+  .aero-bob-soft,
+  .aero-modal-in,
   .aero-comet-spin,
   .aero-ripple-ring,
   .aero-shimmer-text,

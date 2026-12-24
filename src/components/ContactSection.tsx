@@ -7,7 +7,7 @@ export function ContactSection() {
     <>
       <section id="contact" aria-labelledby="contact-title" className="py-8 pb-8 sm:py-16 sm:pb-12">
         <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
-          <SquigglyFrame variant="wobble" className="px-5 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
+          <SquigglyFrame variant="wobble" float className="px-5 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
             {/* Overloaded Frutiger Aero Collage */}
             <img
               src="/assets/frutiger/water-splash.png"

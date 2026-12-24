@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative px-3 pt-3 pb-4 sm:px-6 sm:pt-4 sm:pb-6">
       <div className="mx-auto max-w-[1120px]">
-        <SquigglyFrame variant="wave" className="px-5 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-11">
+        <SquigglyFrame variant="wave" float className="px-5 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-11">
           {/* Subtle atmospheric bubble stream inside Hero */}
           <img
             src="/assets/frutiger/bubble-stream.png"

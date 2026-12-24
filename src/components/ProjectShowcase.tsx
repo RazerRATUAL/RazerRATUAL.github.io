@@ -1,16 +1,19 @@
 import * as React from "react";
-import { ArrowUpRight } from "lucide-react";
-import { DimensionalSwitchSlider } from "@/components/ui/dimensional-switch-slider";
+import { AeroCoverflow } from "@/components/ui/aero-coverflow";
 import { SquigglyFrame, SquigglyDivider } from "@/components/SquigglyFrame";
 import { ScrollZoom } from "@/components/ScrollZoom";
-import { SHOWCASE_PROJECTS } from "@/data/projects";
+import { SHOWCASE_PROJECTS, type ProjectItem } from "@/data/projects";
 
-export function ProjectShowcase() {
+interface ProjectShowcaseProps {
+  onSelectProject: (project: ProjectItem) => void;
+  modalOpen?: boolean;
+}
+
+export function ProjectShowcase({
+  onSelectProject,
+  modalOpen = false,
+}: ProjectShowcaseProps) {
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const slides = React.useMemo(
-    () => SHOWCASE_PROJECTS.map((item) => item.slide),
-    [],
-  );
   const activeProject = SHOWCASE_PROJECTS[activeIndex] ?? SHOWCASE_PROJECTS[0];
 
   return (
@@ -28,19 +31,19 @@ export function ProjectShowcase() {
             Project showcase
           </h2>
           <p className="text-body-step max-w-[60ch] text-pretty text-[var(--text-muted)]">
-            Click, swipe, or use the controls to flip through featured builds.
+            Swipe, tap side cards, or click the center build to see more details.
           </p>
         </div>
 
-        <SquigglyFrame variant="wobble">
-          <DimensionalSwitchSlider
-            items={slides}
+        <SquigglyFrame variant="wobble" float={false}>
+          <AeroCoverflow
+            projects={SHOWCASE_PROJECTS}
+            activeIndex={activeIndex}
             onIndexChange={setActiveIndex}
-            infinite
-            direction="horizontal"
+            onSelectProject={onSelectProject}
             autoplay
-            autoplayDelay={4200}
-            ariaLabel="Featured projects dimensional slider"
+            autoplayDelay={4500}
+            paused={modalOpen}
           />
 
           <SquigglyDivider />
@@ -51,7 +54,7 @@ export function ProjectShowcase() {
                 {activeProject.headline}
               </h3>
               <p className="text-body-step mb-3 max-w-[60ch] text-pretty text-[var(--text-muted)]">
-                {activeProject.description}
+                {activeProject.summary}
               </p>
               <p className="text-sm-step font-semibold text-[var(--text-accent)]">
                 {activeProject.stack} · {activeProject.year}
@@ -59,15 +62,13 @@ export function ProjectShowcase() {
             </div>
 
             <div className="flex shrink-0 items-center">
-              <a
-                href={activeProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm-step inline-flex items-center gap-1.5 border-b-2 border-[var(--link-accent)] py-1 font-bold text-[var(--link-accent)] no-underline transition-colors duration-150 hover:border-[var(--text-accent)] hover:text-[var(--text-accent)]"
+              <button
+                type="button"
+                onClick={() => onSelectProject(activeProject)}
+                className="aero-gel-btn px-4 py-2 text-xs font-bold tracking-wide"
               >
-                View repository
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+                See more details
+              </button>
             </div>
           </div>
         </SquigglyFrame>

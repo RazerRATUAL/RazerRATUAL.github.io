@@ -35,7 +35,7 @@ interface SquigglyFrameProps {
 
 export function SquigglyFrame({
   variant = "wave",
-  float: _float = true,
+  float = false,
   className,
   children,
 }: SquigglyFrameProps) {
@@ -58,68 +58,68 @@ export function SquigglyFrame({
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="aero-window"
+      className={cn("aero-window", float && "aero-bob-soft")}
       style={{
         borderRadius: outerRadius,
       }}
     >
-        <div
-          className={cn("aero-window__body", className)}
-          style={{ borderRadius: innerRadius }}
-        >
-          {children}
-        </div>
-
-        {/* Procedural Random Wavy Iridescent Border Outline */}
-        <svg
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[5px] z-20 h-[calc(100%+10px)] w-[calc(100%+10px)] overflow-visible"
-        >
-          <path
-            d={shape.path}
-            fill="none"
-            stroke="rgba(124, 232, 255, 0.42)"
-            strokeWidth="5"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            d={shape.path}
-            fill="none"
-            stroke="rgba(255, 255, 255, 0.9)"
-            strokeWidth="2"
-            vectorEffect="non-scaling-stroke"
-          />
-          {shape.studs.map((stud, idx) => (
-            <circle
-              key={idx}
-              cx={stud.cx}
-              cy={stud.cy}
-              r={stud.r}
-              fill={stud.tint}
-              stroke="rgba(255,255,255,0.95)"
-              strokeWidth="1.5"
-              vectorEffect="non-scaling-stroke"
-            />
-          ))}
-        </svg>
-
-        {/* Playful Floating Corner Ornaments */}
-        <img
-          src={accents.tl}
-          alt=""
-          aria-hidden="true"
-          className="aero-sway-float pointer-events-none absolute -top-4 -left-3 z-20 hidden size-10 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:block sm:size-12"
-        />
-        <img
-          src={accents.br}
-          alt=""
-          aria-hidden="true"
-          className="aero-sway-float pointer-events-none absolute -right-3 -bottom-4 z-20 hidden size-10 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:block sm:size-12"
-          style={{ animationDelay: "-3.8s" }}
-        />
+      <div
+        className={cn("aero-window__body", className)}
+        style={{ borderRadius: innerRadius }}
+      >
+        {children}
       </div>
+
+      {/* Procedural Random Wavy Iridescent Border Outline */}
+      <svg
+        viewBox="0 0 1000 1000"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-[5px] z-20 h-[calc(100%+10px)] w-[calc(100%+10px)] overflow-visible"
+      >
+        <path
+          d={shape.path}
+          fill="none"
+          stroke="rgba(124, 232, 255, 0.42)"
+          strokeWidth="5"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d={shape.path}
+          fill="none"
+          stroke="rgba(255, 255, 255, 0.9)"
+          strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
+        />
+        {shape.studs.map((stud, idx) => (
+          <circle
+            key={idx}
+            cx={stud.cx}
+            cy={stud.cy}
+            r={stud.r}
+            fill={stud.tint}
+            stroke="rgba(255,255,255,0.95)"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+
+      {/* Playful Bobbing Corner Ornaments (visible on mobile & desktop) */}
+      <img
+        src={accents.tl}
+        alt=""
+        aria-hidden="true"
+        className="aero-bob-medium pointer-events-none absolute -top-3 -left-2 z-20 size-8 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-top-4 sm:-left-3 sm:size-12"
+      />
+      <img
+        src={accents.br}
+        alt=""
+        aria-hidden="true"
+        className="aero-bob-medium pointer-events-none absolute -right-2 -bottom-3 z-20 size-8 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-right-3 sm:-bottom-4 sm:size-12"
+        style={{ animationDelay: "-3.1s" }}
+      />
+    </div>
   );
 }
 
