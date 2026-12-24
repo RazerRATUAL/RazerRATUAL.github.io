@@ -102,34 +102,44 @@ export function ProjectModal({
 
           {/* Glossy Visual Banner */}
           <div
-            className="relative h-40 w-full shrink-0 overflow-hidden sm:h-52"
+            className="relative h-48 w-full shrink-0 overflow-hidden sm:h-64"
             style={{ background: project.visual.gradient }}
           >
-            <img
-              src={project.visual.image}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-32 mix-blend-soft-light"
-            />
-            <img
-              src="/assets/frutiger/flare-1.png"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 object-contain opacity-65 mix-blend-screen"
-            />
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-5">
+            {project.visual.screenshot ? (
               <img
-                src={project.visual.artwork}
-                alt={project.visual.artworkAlt}
-                className="aero-bob-medium max-h-[82%] max-w-[75%] object-contain drop-shadow-[0_14px_24px_rgba(9,45,25,0.36)]"
+                src={project.visual.screenshot}
+                alt={`${project.title} preview`}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
               />
-            </div>
+            ) : (
+              <>
+                <img
+                  src={project.visual.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-32 mix-blend-soft-light"
+                />
+                <img
+                  src="/assets/frutiger/flare-1.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 object-contain opacity-65 mix-blend-screen"
+                />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-5">
+                  <img
+                    src={project.visual.artwork}
+                    alt={project.visual.artworkAlt}
+                    className="aero-bob-medium max-h-[82%] max-w-[75%] object-contain drop-shadow-[0_14px_24px_rgba(9,45,25,0.36)]"
+                  />
+                </div>
+              </>
+            )}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-3 top-2 h-[38%] rounded-xl"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.04) 100%)",
+                  "linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.03) 100%)",
               }}
             />
           </div>

@@ -2,6 +2,7 @@ export type ProjectCategory = "systems" | "web" | "university";
 
 export interface ProjectSlideVisual {
   image: string;
+  screenshot?: string;
   artwork: string;
   accentArtwork?: string;
   artworkAlt: string;
@@ -43,6 +44,7 @@ export const SHOWCASE_PROJECTS: ProjectItem[] = [
     categories: ["systems", "web"],
     visual: {
       image: "/assets/frutiger/skybox-1.png",
+      screenshot: "/assets/previews/frutiger-buds-lab.jpg",
       artwork: "/assets/frutiger/trop-fish.png",
       accentArtwork: "/assets/frutiger/glass-sphere.png",
       artworkAlt: "Tropical fish artwork for Frutiger Buds Lab",
@@ -70,6 +72,7 @@ export const SHOWCASE_PROJECTS: ProjectItem[] = [
     categories: ["web", "systems"],
     visual: {
       image: "/assets/frutiger/skybox-1.png",
+      screenshot: "/assets/previews/drivemate.jpg",
       artwork: "/assets/frutiger/water-splash.png",
       accentArtwork: "/assets/frutiger/water-droplets.png",
       artworkAlt: "Water splash artwork for DriveMate",
@@ -97,6 +100,7 @@ export const SHOWCASE_PROJECTS: ProjectItem[] = [
     categories: ["systems", "university"],
     visual: {
       image: "/assets/frutiger/cityscape.png",
+      screenshot: "/assets/previews/opengl-demo.jpg",
       artwork: "/assets/frutiger/crystal-globe.png",
       accentArtwork: "/assets/frutiger/aero-globe.png",
       artworkAlt: "Crystal globe artwork for OpenGL 3D Scene",
@@ -124,6 +128,7 @@ export const SHOWCASE_PROJECTS: ProjectItem[] = [
     categories: ["web", "university"],
     visual: {
       image: "/assets/frutiger/green-hills.png",
+      screenshot: "/assets/previews/bibliotheca-odyssea.jpg",
       artwork: "/assets/frutiger/green-butterflies.png",
       accentArtwork: "/assets/frutiger/bubble-2.png",
       artworkAlt: "Green butterflies artwork for Bibliotheca Odyssea",

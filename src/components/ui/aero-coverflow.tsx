@@ -275,41 +275,64 @@ export function AeroCoverflow({
                     background: project.visual.gradient,
                   }}
                 >
-                  <img
-                    src={project.visual.image}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-32 mix-blend-soft-light"
-                  />
+                  {project.visual.screenshot ? (
+                    <>
+                      <img
+                        src={project.visual.screenshot}
+                        alt={`${project.title} preview`}
+                        draggable={false}
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+                      />
+                      {project.visual.accentArtwork && (
+                        <img
+                          src={project.visual.accentArtwork}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="aero-bob-slow pointer-events-none absolute top-3 right-3 size-10 object-contain opacity-85 drop-shadow-[0_6px_12px_rgba(9,45,25,0.28)] sm:size-12"
+                          style={{ animationDelay: "-2.2s" }}
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <img
+                        src={project.visual.image}
+                        alt=""
+                        aria-hidden="true"
+                        draggable={false}
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-32 mix-blend-soft-light"
+                      />
 
-                  <img
-                    src="/assets/frutiger/flare-1.png"
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 object-contain opacity-60 mix-blend-screen sm:h-56 sm:w-56"
-                  />
+                      <img
+                        src="/assets/frutiger/flare-1.png"
+                        alt=""
+                        aria-hidden="true"
+                        draggable={false}
+                        className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 object-contain opacity-60 mix-blend-screen sm:h-56 sm:w-56"
+                      />
 
-                  {/* Gently Bobbing Hero Artwork */}
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 sm:p-9">
-                    <img
-                      src={project.visual.artwork}
-                      alt={project.visual.artworkAlt}
-                      draggable={false}
-                      className="aero-bob-medium max-h-[76%] max-w-[76%] object-contain drop-shadow-[0_14px_24px_rgba(9,45,25,0.36)]"
-                    />
-                  </div>
+                      {/* Gently Bobbing Hero Artwork */}
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 sm:p-9">
+                        <img
+                          src={project.visual.artwork}
+                          alt={project.visual.artworkAlt}
+                          draggable={false}
+                          className="aero-bob-medium max-h-[76%] max-w-[76%] object-contain drop-shadow-[0_14px_24px_rgba(9,45,25,0.36)]"
+                        />
+                      </div>
 
-                  {project.visual.accentArtwork && (
-                    <img
-                      src={project.visual.accentArtwork}
-                      alt=""
-                      aria-hidden="true"
-                      draggable={false}
-                      className="aero-bob-slow pointer-events-none absolute right-4 bottom-3 size-11 object-contain opacity-80 sm:right-6 sm:bottom-4 sm:size-16"
-                      style={{ animationDelay: "-2.2s" }}
-                    />
+                      {project.visual.accentArtwork && (
+                        <img
+                          src={project.visual.accentArtwork}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="aero-bob-slow pointer-events-none absolute right-4 bottom-3 size-11 object-contain opacity-80 sm:right-6 sm:bottom-4 sm:size-16"
+                          style={{ animationDelay: "-2.2s" }}
+                        />
+                      )}
+                    </>
                   )}
 
                   {/* Glossy Upper Aero Glass Sheen */}
@@ -318,7 +341,7 @@ export function AeroCoverflow({
                     className="pointer-events-none absolute inset-x-2 top-1.5 h-[42%] rounded-[8px]"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.06) 100%)",
+                        "linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.04) 100%)",
                     }}
                   />
 
@@ -327,8 +350,9 @@ export function AeroCoverflow({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0"
                     style={{
-                      background:
-                        "linear-gradient(180deg, rgba(8, 34, 12, 0.14) 0%, rgba(8, 34, 12, 0.36) 55%, rgba(8, 34, 12, 0.62) 100%)",
+                      background: project.visual.screenshot
+                        ? "linear-gradient(180deg, rgba(8, 34, 12, 0.04) 0%, rgba(8, 34, 12, 0.14) 56%, rgba(8, 34, 12, 0.84) 100%)"
+                        : "linear-gradient(180deg, rgba(8, 34, 12, 0.14) 0%, rgba(8, 34, 12, 0.36) 55%, rgba(8, 34, 12, 0.62) 100%)",
                     }}
                   />
 
