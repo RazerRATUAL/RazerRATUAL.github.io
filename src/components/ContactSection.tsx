@@ -6,8 +6,8 @@ export function ContactSection() {
   return (
     <>
       <section id="contact" aria-labelledby="contact-title" className="py-8 pb-8 sm:py-16 sm:pb-12">
-        <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
-          <SquigglyFrame variant="wobble" float className="px-5 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
+        <ScrollZoom className="mx-auto max-w-[1120px] px-3.5 sm:px-6">
+          <SquigglyFrame variant="wobble" float className="px-4 py-6 sm:px-10 sm:py-11 lg:px-14 lg:py-12">
             {/* Overloaded Frutiger Aero Collage */}
             <img
               src="/assets/frutiger/water-splash.png"
@@ -64,14 +64,14 @@ export function ContactSection() {
 
               <ul
                 aria-label="External profiles"
-                className="m-0 flex list-none flex-wrap gap-5 p-0 pt-5 sm:gap-7"
+                className="m-0 flex list-none flex-wrap gap-4 p-0 pt-5 sm:gap-7"
               >
                 <li>
                   <a
                     href="https://github.com/RazerRATUAL"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
+                    className="text-body-step inline-flex min-h-[40px] items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
                   >
                     GitHub
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function ContactSection() {
                     href="https://www.linkedin.com/in/alex-petringel/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
+                    className="text-body-step inline-flex min-h-[40px] items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
                   >
                     LinkedIn
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function ContactSection() {
                     href="https://docs.google.com/document/d/1JJ0NeaN5uf2FK2F25Nl7sxPCT5d3tJ-S/edit?usp=drivesdk&ouid=115099278657017384178&rtpof=true&sd=true"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
+                    className="text-body-step inline-flex min-h-[40px] items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
                   >
                     CV
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function ContactSection() {
                     href="https://www.instagram.com/nolimitalex.16/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body-step inline-flex items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
+                    className="text-body-step inline-flex min-h-[40px] items-center gap-1 py-1 font-semibold text-[var(--text-primary)] no-underline transition-colors duration-150 hover:text-[var(--link-accent)]"
                   >
                     Instagram
                     <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -117,8 +117,7 @@ export function ContactSection() {
       </section>
 
       <div
-        className="relative z-10 flex justify-center px-4 pt-2"
-        style={{ paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))" }}
+        className="relative z-10 flex justify-center px-4 pt-2 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(2.75rem+env(safe-area-inset-bottom,0px))]"
       >
         <div className="relative inline-flex items-center justify-center">
           <div

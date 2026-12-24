@@ -180,13 +180,13 @@ export function InteractiveBubbles() {
     let tick = 0;
     let lastTrailAt = 0;
 
-    const targetCount = () => (width < 640 ? 10 : 18);
-    const targetMoteCount = () => (width < 640 ? 16 : 28);
+    const targetCount = () => (width < 640 ? 7 : 18);
+    const targetMoteCount = () => (width < 640 ? 10 : 28);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = width < 640 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
 
@@ -299,6 +299,9 @@ export function InteractiveBubbles() {
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.button > 0) return;
+      const targetEl = e.target as HTMLElement | null;
+      if (targetEl?.closest('[role="dialog"]')) return;
+
       const px = e.clientX;
       const py = e.clientY;
 
@@ -352,9 +355,8 @@ export function InteractiveBubbles() {
         }
       }
 
-      const targetEl = e.target as HTMLElement | null;
       const insideInteractive = Boolean(
-        targetEl?.closest('[role="region"], [data-aero-player]'),
+        targetEl?.closest('[role="region"], [data-aero-player], [role="dialog"]'),
       );
       if (!poppedAny && !insideInteractive) {
         ripples.push({

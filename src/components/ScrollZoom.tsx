@@ -12,7 +12,11 @@ export function ScrollZoom({ children, className }: ScrollZoomProps) {
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile =
+      window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 640;
+
+    if (reduced || isMobile) {
       el.style.transform = "none";
       el.style.opacity = "1";
       return;

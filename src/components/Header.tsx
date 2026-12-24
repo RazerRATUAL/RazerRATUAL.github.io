@@ -30,7 +30,7 @@ export function Header() {
       className="aero-glass-header"
       style={{ borderRadius: capsuleRadius }}
     >
-      <div className="relative flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
+      <div className="relative flex items-center justify-between gap-3 px-3.5 py-2 sm:px-6 sm:py-3">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-4 top-1 h-[42%] rounded-full"
@@ -43,7 +43,7 @@ export function Header() {
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="font-display relative z-10 truncate text-sm tracking-[0.01em] text-[var(--text-primary)] no-underline sm:text-lg"
+          className="font-display relative z-10 truncate text-[13px] tracking-[0.01em] text-[var(--text-primary)] no-underline sm:text-lg"
         >
           Ioan-Alexandru Petringel
         </a>

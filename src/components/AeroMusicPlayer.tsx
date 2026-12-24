@@ -170,7 +170,7 @@ export function AeroMusicPlayer() {
             type="button"
             onClick={() => setMinimized(false)}
             aria-label="Restore music player"
-            className="relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/65 p-1 transition-transform duration-150 hover:scale-105 sm:size-9"
+            className="relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/85 bg-white/65 p-1 transition-transform duration-150 hover:scale-105 sm:size-9"
           >
             <img
               src="/assets/visualizer.png"
@@ -184,7 +184,7 @@ export function AeroMusicPlayer() {
             type="button"
             onClick={() => void togglePlay()}
             aria-label={isPlaying ? "Pause music" : "Play music"}
-            className="aero-gel-btn size-7 sm:size-9"
+            className="aero-gel-btn size-8 sm:size-9"
           >
             {isPlaying ? (
               <Pause className="size-3.5 sm:size-4" aria-hidden="true" />
@@ -197,13 +197,13 @@ export function AeroMusicPlayer() {
             type="button"
             onClick={() => setMinimized(false)}
             aria-label={`Expand player (${currentTrack.title})`}
-            className="cursor-pointer rounded-full border border-white/80 bg-white/65 px-2 py-0.5 text-xs font-semibold text-[var(--text-primary)] transition-colors duration-150 hover:bg-white/90 sm:px-2.5 sm:py-1 sm:text-sm"
+            className="max-w-[120px] truncate cursor-pointer rounded-full border border-white/80 bg-white/65 px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] transition-colors duration-150 hover:bg-white/90 sm:max-w-none sm:text-sm"
           >
             {currentTrack.title}
           </button>
         </div>
       ) : (
-        <div className="relative flex flex-col items-end gap-2">
+        <div className="relative flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2">
           {/* Floating 3-Track Playlist Drawer */}
           {playlistOpen && (
             <div

@@ -16,22 +16,29 @@ import { ALL_PROJECTS, type ProjectItem } from "@/data/projects";
 
 export function App() {
   const [selectedProject, setSelectedProject] = React.useState<ProjectItem | null>(null);
+  const lenisRef = React.useRef<Lenis | null>(null);
 
   React.useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
+    let lenis: Lenis | null = null;
     let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
+
+    if (!reduced && !isCoarsePointer) {
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      lenisRef.current = lenis;
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
       rafId = window.requestAnimationFrame(raf);
-    };
-    rafId = window.requestAnimationFrame(raf);
+    }
 
     const onAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -41,7 +48,14 @@ export function App() {
       const dest = hash === "#top" ? 0 : document.querySelector(hash);
       if (dest !== null) {
         e.preventDefault();
-        lenis.scrollTo(dest as HTMLElement | number, { offset: -72 });
+        if (lenis) {
+          lenis.scrollTo(dest as HTMLElement | number, { offset: -72 });
+        } else if (dest === 0) {
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        } else {
+          const y = (dest as HTMLElement).getBoundingClientRect().top + window.scrollY - 68;
+          window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+        }
       }
     };
 
@@ -50,9 +64,20 @@ export function App() {
     return () => {
       document.removeEventListener("click", onAnchorClick);
       if (rafId) window.cancelAnimationFrame(rafId);
-      lenis.destroy();
+      lenis?.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  React.useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedProject) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedProject]);
 
   return (
     <AudioProvider>

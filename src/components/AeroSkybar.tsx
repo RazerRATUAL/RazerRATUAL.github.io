@@ -109,9 +109,9 @@ export function AeroSkybar() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-[1120px] px-3 pt-20 sm:px-6 sm:pt-24">
+    <div className="mx-auto max-w-[1120px] px-3.5 pt-[4.6rem] sm:px-6 sm:pt-24">
       <div
-        className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/85 px-4 py-1.5 text-xs shadow-[0_10px_28px_rgba(72,148,18,0.16),0_0_24px_rgba(124,232,255,0.24),inset_0_1px_0_rgba(255,255,255,0.95)] sm:text-sm"
+        className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/85 px-3 py-1 text-[11px] shadow-[0_10px_28px_rgba(72,148,18,0.16),0_0_24px_rgba(124,232,255,0.24),inset_0_1px_0_rgba(255,255,255,0.95)] sm:px-4 sm:py-1.5 sm:text-sm"
         style={{
           background:
             "linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(235,252,208,0.72) 100%)",

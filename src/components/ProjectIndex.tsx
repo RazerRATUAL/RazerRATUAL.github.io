@@ -9,7 +9,7 @@ interface ProjectIndexProps {
 export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
   return (
     <section id="projects" aria-labelledby="projects-title" className="py-8 sm:py-16">
-      <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
+      <ScrollZoom className="mx-auto max-w-[1120px] px-3.5 sm:px-6">
         <div className="mb-5 sm:mb-6">
           <h2 id="projects-title" className="text-heading-step mb-2 text-balance text-[var(--text-primary)]">
             Github Projects
@@ -19,7 +19,7 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
           </p>
         </div>
 
-        <SquigglyFrame variant="organic" float={false} className="py-3 sm:py-5">
+        <SquigglyFrame variant="organic" float={false} className="py-2 sm:py-5">
           {/* Atmospheric translucent Frutiger accents */}
           <img
             src="/assets/frutiger/lens-flare.png"
@@ -40,7 +40,7 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
                 {idx > 0 && <SquigglyDivider />}
                 <div
                   onClick={() => onSelectProject(project)}
-                  className="grid cursor-pointer grid-cols-1 items-baseline gap-2 px-5 py-5 transition-[background-color,transform,box-shadow] duration-200 hover:translate-x-1 hover:bg-[var(--row-hover)] hover:shadow-[inset_0_0_24px_rgba(124,232,255,0.28)] sm:px-9 sm:py-6 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12"
+                  className="grid cursor-pointer grid-cols-1 items-baseline gap-2.5 px-4 py-4 transition-[background-color,transform,box-shadow] duration-200 hover:bg-[var(--row-hover)] hover:shadow-[inset_0_0_24px_rgba(124,232,255,0.28)] sm:px-9 sm:py-6 sm:hover:translate-x-1 md:grid-cols-[minmax(0,1fr)_auto] md:gap-6 lg:px-12"
                 >
                   <div className="min-w-0">
                     <h3 className="font-display text-body-step mb-1.5 font-bold text-[var(--text-primary)]">
@@ -50,7 +50,7 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
                       {project.summary}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 md:justify-end">
+                  <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-3 md:justify-end">
                     <p className="text-sm-step m-0 font-medium text-[var(--text-muted)] md:whitespace-nowrap">
                       {project.stack} · {project.year}
                     </p>
@@ -60,7 +60,7 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
                         e.stopPropagation();
                         onSelectProject(project);
                       }}
-                      className="aero-gel-btn px-3 py-1 text-xs font-bold"
+                      className="aero-gel-btn px-3.5 py-2 text-xs font-bold sm:px-3 sm:py-1"
                     >
                       See more details
                     </button>

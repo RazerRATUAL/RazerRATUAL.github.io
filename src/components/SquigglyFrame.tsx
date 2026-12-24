@@ -110,13 +110,13 @@ export function SquigglyFrame({
         src={accents.tl}
         alt=""
         aria-hidden="true"
-        className="aero-bob-medium pointer-events-none absolute -top-3 -left-2 z-20 size-8 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-top-4 sm:-left-3 sm:size-12"
+        className="aero-bob-medium pointer-events-none absolute -top-2.5 -left-2 z-20 size-7 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-top-4 sm:-left-3 sm:size-12"
       />
       <img
         src={accents.br}
         alt=""
         aria-hidden="true"
-        className="aero-bob-medium pointer-events-none absolute -right-2 -bottom-3 z-20 size-8 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-right-3 sm:-bottom-4 sm:size-12"
+        className="aero-bob-medium pointer-events-none absolute -right-2 -bottom-2.5 z-20 size-7 object-contain opacity-85 drop-shadow-[0_6px_14px_rgba(32,108,72,0.28)] sm:-right-3 sm:-bottom-4 sm:size-12"
         style={{ animationDelay: "-3.1s" }}
       />
     </div>

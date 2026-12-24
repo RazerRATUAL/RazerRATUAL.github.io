@@ -162,7 +162,7 @@ export function AeroCoverflow({
     }
 
     // Clean tap on a card
-    if (Math.abs(dx) <= 8 && Math.abs(dy) <= 8) {
+    if (st.mode !== "horizontal" && Math.abs(dx) <= 14 && Math.abs(dy) <= 14) {
       const cardEl = (e.target as HTMLElement | null)?.closest("[data-coverflow-idx]");
       if (cardEl) {
         const idx = Number(cardEl.getAttribute("data-coverflow-idx"));
@@ -178,7 +178,7 @@ export function AeroCoverflow({
   };
 
   const activeProject = projects[activeIndex] ?? projects[0];
-  const peekX = isDesktop ? 56 : 40;
+  const peekX = isDesktop ? 56 : 52;
   const dragTilt = Math.max(-10, Math.min(10, dragX * 0.06));
 
   return (
@@ -193,7 +193,7 @@ export function AeroCoverflow({
       onMouseLeave={() => setIsHovering(false)}
       onFocusCapture={() => setIsHovering(true)}
       onBlurCapture={() => setIsHovering(false)}
-      className="relative flex w-full flex-col items-center gap-5 px-2 py-6 outline-none sm:gap-6 sm:px-6 sm:py-8"
+      className="relative flex w-full flex-col items-center gap-4 px-1.5 py-4 outline-none sm:gap-6 sm:px-6 sm:py-8"
     >
       {/* 3D Coverflow Stage */}
       <div
@@ -201,7 +201,7 @@ export function AeroCoverflow({
         onPointerMove={handlePointerMove}
         onPointerUp={(e) => finishDrag(e, false)}
         onPointerCancel={(e) => finishDrag(e, true)}
-        className="relative flex h-[250px] w-full items-center justify-center overflow-hidden touch-pan-y select-none sm:h-[330px] md:h-[370px]"
+        className="relative flex h-[218px] w-full items-center justify-center overflow-hidden touch-pan-y select-none sm:h-[330px] md:h-[370px]"
         style={{ perspective: "1200px" }}
       >
         {/* Zero-blur Morphing Back-Aura */}
@@ -232,7 +232,7 @@ export function AeroCoverflow({
             const rot = offset < 0 ? 18 : -18;
             transform = `translate3d(calc(${xPct}% + ${(dragX * 0.65).toFixed(1)}px), 8px, 0px) scale(0.84) rotateY(${rot}deg)`;
             zIndex = 20;
-            opacity = 0.78;
+            opacity = isDesktop ? 0.78 : 0.62;
           } else {
             const xPct = offset < 0 ? -90 : 90;
             transform = `translate3d(${xPct}%, 16px, 0px) scale(0.68)`;
@@ -245,7 +245,7 @@ export function AeroCoverflow({
               key={project.id}
               data-coverflow-idx={idx}
               aria-hidden={!isCenter && !isSide}
-              className={`absolute h-[225px] w-[78%] max-w-[540px] cursor-pointer sm:h-[305px] md:h-[345px] ${isDragging ? "" : "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className={`absolute h-[192px] w-[86%] max-w-[540px] cursor-pointer sm:h-[305px] md:h-[345px] ${isDragging ? "" : "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 }`}
               style={{
                 transform,
@@ -355,9 +355,9 @@ export function AeroCoverflow({
                     }}
                   />
 
-                  <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-10 flex items-end justify-between gap-2 sm:inset-x-6 sm:bottom-5">
+                  <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-10 flex items-end justify-between gap-2 sm:inset-x-6 sm:bottom-5">
                     <span
-                      className="font-display text-base font-bold text-white sm:text-2xl"
+                      className="font-display text-sm font-bold text-white sm:text-2xl"
                       style={{ textShadow: "0 2px 14px rgba(6, 28, 10, 0.68)" }}
                     >
                       {project.title}

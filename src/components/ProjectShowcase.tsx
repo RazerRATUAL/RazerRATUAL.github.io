@@ -22,7 +22,7 @@ export function ProjectShowcase({
       aria-labelledby="showcase-title"
       className="pt-4 pb-10 sm:pt-8 sm:pb-16"
     >
-      <ScrollZoom className="mx-auto max-w-[1120px] px-3 sm:px-6">
+      <ScrollZoom className="mx-auto max-w-[1120px] px-3.5 sm:px-6">
         <div className="mb-4 sm:mb-5">
           <h2
             id="showcase-title"
@@ -48,7 +48,7 @@ export function ProjectShowcase({
 
           <SquigglyDivider />
 
-          <div className="flex flex-col gap-5 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-10 sm:py-8 lg:px-12 lg:py-9">
+          <div className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-10 sm:py-8 lg:px-12 lg:py-9">
             <div className="min-w-0">
               <h3 className="text-heading-step mb-2 text-[var(--text-primary)]">
                 {activeProject.headline}
@@ -61,11 +61,11 @@ export function ProjectShowcase({
               </p>
             </div>
 
-            <div className="flex shrink-0 items-center">
+            <div className="flex w-full shrink-0 items-center sm:w-auto">
               <button
                 type="button"
                 onClick={() => onSelectProject(activeProject)}
-                className="aero-gel-btn px-4 py-2 text-xs font-bold tracking-wide"
+                className="aero-gel-btn w-full px-5 py-2.5 text-xs font-bold tracking-wide sm:w-auto sm:px-4 sm:py-2"
               >
                 See more details
               </button>

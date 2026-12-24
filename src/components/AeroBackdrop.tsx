@@ -36,6 +36,8 @@ export function AeroBackdrop() {
       if (!pointerRaf) pointerRaf = window.requestAnimationFrame(tickPointer);
     };
 
+    const isMobile = window.innerWidth < 640;
+
     const updateScroll = () => {
       scrollRaf = 0;
       const clampedY = Math.min(2400, Math.max(0, window.scrollY || 0));
@@ -46,15 +48,19 @@ export function AeroBackdrop() {
       if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScroll);
     };
 
-    updateScroll();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
+    if (!isMobile) {
+      updateScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
 
     return () => {
       if (pointerRaf) window.cancelAnimationFrame(pointerRaf);
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll);
+      if (!isMobile) {
+        window.removeEventListener("scroll", onScroll);
+      }
     };
   }, []);
 
